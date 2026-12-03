@@ -1,6 +1,6 @@
 // P5.11: ⌘K opens a palette that finds every action, page, setting and model, and (D39) what you said:
 // meetings, notes and dictations, so there's one place to find things. ⌘/ lists all shortcuts.
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Search } from "./icons";
 import { MAC, keys as osKeys } from "./platform";
 
@@ -90,7 +90,8 @@ export function Palette({ commands, find, onClose }: { commands: Command[]; find
 }
 
 export function ShortcutSheet({ onClose }: { onClose: () => void }) {
-  useEffect(() => {
+  // A layout effect listens before the sheet is painted, so an Escape pressed straight away still closes it.
+  useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); onClose(); } };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
