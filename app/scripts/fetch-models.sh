@@ -19,8 +19,9 @@ fetch() { # release-tag  archive-stem  folder  sha256
 
 fetch asr-models sherpa-onnx-moonshine-base-en-quantized-2026-02-27 moonshine-base-en \
   43232c1d13013d37317163baec3135bd771a186a4356f28c889bab453bb0e891
+# Repacked upstream on 2026-11-21 with only its README's licence line changed (sherpa-onnx 1157b620).
 fetch tts-models sherpa-onnx-pocket-tts-int8-2026-01-26 pocket-tts \
-  2f3b88823cbbb9bf0b2477ec8ae7b3fec417b3a87b6bb5f256dba66f2ad967cb
+  f4da7c7bd465f7b91e89191487fe90504396a51d6f0bcf94d0787633e2657293
 
 # Voices: bria from the package, plus two CC0 clips from Kyutai's voice donations (P0.5).
 mkdir -p pocket-tts/voices
