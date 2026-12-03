@@ -1,0 +1,16 @@
+{
+  "build": {
+    "beforeDevCommand": "npm run build:helpers && npm run dev",
+    "beforeBuildCommand": "npm run build:helpers && npm run build"
+  },
+  "bundle": {
+    "targets": [
+      "app",
+      "dmg"
+    ],
+    "resources": [
+      "resources/bingsu-calendar",
+      "resources/silero_vad.onnx"
+    ]
+  }
+}

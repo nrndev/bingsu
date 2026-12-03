@@ -1,0 +1,1497 @@
+{
+ "synced": "2026-11-18",
+ "models": [
+  {
+   "id": "moonshine-base-en",
+   "role": "speech",
+   "name": "Moonshine base",
+   "family": "moonshine",
+   "languages": [
+    "en"
+   ],
+   "description": "Best all-round choice for English dictation on any computer.",
+   "license": "MIT",
+   "speed": "Very fast",
+   "curated": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-moonshine-base-en-quantized-2026-02-27.tar.bz2",
+   "archive_dir": "sherpa-onnx-moonshine-base-en-quantized-2026-02-27",
+   "bytes": 111266225,
+   "sha256": "43232c1d13013d37317163baec3135bd771a186a4356f28c889bab453bb0e891",
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "moonshine-tiny-en",
+   "role": "speech",
+   "name": "Moonshine tiny",
+   "family": "moonshine",
+   "languages": [
+    "en"
+   ],
+   "description": "The smallest English model. Quick on older computers.",
+   "license": "MIT",
+   "speed": "Very fast",
+   "curated": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-moonshine-tiny-en-quantized-2026-02-27.tar.bz2",
+   "archive_dir": "sherpa-onnx-moonshine-tiny-en-quantized-2026-02-27",
+   "bytes": 29858559,
+   "sha256": "9ec31b342d8fa3240c3b81b8f82e1cf7e3ac467c93ca5a999b741d5887164f8d",
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "moonshine-base-es",
+   "role": "speech",
+   "name": "Moonshine base (Spanish)",
+   "family": "moonshine",
+   "languages": [
+    "es"
+   ],
+   "description": "Fast Spanish dictation.",
+   "license": "Moonshine Community License (non-English models; check its terms)",
+   "speed": "Very fast",
+   "curated": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-moonshine-base-es-quantized-2026-02-27.tar.bz2",
+   "archive_dir": "sherpa-onnx-moonshine-base-es-quantized-2026-02-27",
+   "bytes": 50846902,
+   "sha256": "850c3dcc5dfccc8b1feb10bb221b11d6039b6f5c626241729f46863771016383",
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "moonshine-base-ja",
+   "role": "speech",
+   "name": "Moonshine base (Japanese)",
+   "family": "moonshine",
+   "languages": [
+    "ja"
+   ],
+   "description": "Fast Japanese dictation.",
+   "license": "Moonshine Community License (non-English models; check its terms)",
+   "speed": "Very fast",
+   "curated": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-moonshine-base-ja-quantized-2026-02-27.tar.bz2",
+   "archive_dir": "sherpa-onnx-moonshine-base-ja-quantized-2026-02-27",
+   "bytes": 104162109,
+   "sha256": "c66eb87d229a52d43bbe3b7c52a1d23f6208c0fd7c2e81802ecbda83b192798a",
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "moonshine-base-zh",
+   "role": "speech",
+   "name": "Moonshine base (Chinese)",
+   "family": "moonshine",
+   "languages": [
+    "zh"
+   ],
+   "description": "Fast Mandarin dictation.",
+   "license": "Moonshine Community License (non-English models; check its terms)",
+   "speed": "Very fast",
+   "curated": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-moonshine-base-zh-quantized-2026-02-27.tar.bz2",
+   "archive_dir": "sherpa-onnx-moonshine-base-zh-quantized-2026-02-27",
+   "bytes": 99905420,
+   "sha256": "6495d4240f66bcdd2bbbbfefaa687c463150d467854001270934e88940b733c1",
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "moonshine-base-ar",
+   "role": "speech",
+   "name": "Moonshine base (Arabic)",
+   "family": "moonshine",
+   "languages": [
+    "ar"
+   ],
+   "description": "Fast Arabic dictation.",
+   "license": "Moonshine Community License (non-English models; check its terms)",
+   "speed": "Very fast",
+   "curated": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-moonshine-base-ar-quantized-2026-02-27.tar.bz2",
+   "archive_dir": "sherpa-onnx-moonshine-base-ar-quantized-2026-02-27",
+   "bytes": 119143068,
+   "sha256": "4d3f16fe354d8536d3323d3eaf4c12fafb1976b5dc0a12862ab25934da94285b",
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "moonshine-base-uk",
+   "role": "speech",
+   "name": "Moonshine base (Ukrainian)",
+   "family": "moonshine",
+   "languages": [
+    "uk"
+   ],
+   "description": "Fast Ukrainian dictation.",
+   "license": "Moonshine Community License (non-English models; check its terms)",
+   "speed": "Very fast",
+   "curated": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-moonshine-base-uk-quantized-2026-02-27.tar.bz2",
+   "archive_dir": "sherpa-onnx-moonshine-base-uk-quantized-2026-02-27",
+   "bytes": 111037143,
+   "sha256": "d8489b159afabf4cfb734002ae8a5361781ff8a381fa18d284d32d1eeb1c0376",
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "moonshine-base-vi",
+   "role": "speech",
+   "name": "Moonshine base (Vietnamese)",
+   "family": "moonshine",
+   "languages": [
+    "vi"
+   ],
+   "description": "Fast Vietnamese dictation.",
+   "license": "Moonshine Community License (non-English models; check its terms)",
+   "speed": "Very fast",
+   "curated": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-moonshine-base-vi-quantized-2026-02-27.tar.bz2",
+   "archive_dir": "sherpa-onnx-moonshine-base-vi-quantized-2026-02-27",
+   "bytes": 106719129,
+   "sha256": "97b53f5fb75a2a9dd6327440a34f45fc06c927ed2fa7217e5ebe54058e269416",
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "moonshine-tiny-ko",
+   "role": "speech",
+   "name": "Moonshine tiny (Korean)",
+   "family": "moonshine",
+   "languages": [
+    "ko"
+   ],
+   "description": "Small, fast Korean dictation.",
+   "license": "Moonshine Community License (non-English models; check its terms)",
+   "speed": "Very fast",
+   "curated": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-moonshine-tiny-ko-quantized-2026-02-27.tar.bz2",
+   "archive_dir": "sherpa-onnx-moonshine-tiny-ko-quantized-2026-02-27",
+   "bytes": 49153415,
+   "sha256": "d3b6c5390a7859c9ef20ff4f20b0766fcbad1dc06c0f509fe4840a3a302112dc",
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "parakeet-tdt-v2",
+   "role": "speech",
+   "name": "Parakeet TDT v2",
+   "family": "transducer",
+   "languages": [
+    "en"
+   ],
+   "description": "Very accurate English with punctuation and capitals.",
+   "license": "CC-BY-4.0",
+   "speed": "Fast",
+   "curated": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2",
+   "archive_dir": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8",
+   "bytes": 482440461,
+   "sha256": "6fc4426b54aa549a0019b8a75b8dea59164e71790a37ac56a045ad57f915f714",
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "parakeet-tdt-v3",
+   "role": "speech",
+   "name": "Parakeet TDT v3",
+   "family": "transducer",
+   "languages": [
+    "bg",
+    "hr",
+    "cs",
+    "da",
+    "nl",
+    "en",
+    "et",
+    "fi",
+    "fr",
+    "de",
+    "el",
+    "hu",
+    "it",
+    "lv",
+    "lt",
+    "mt",
+    "pl",
+    "pt",
+    "ro",
+    "sk",
+    "sl",
+    "es",
+    "sv",
+    "ru",
+    "uk"
+   ],
+   "description": "Accurate in 25 European languages, with punctuation.",
+   "license": "CC-BY-4.0",
+   "speed": "Fast",
+   "curated": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2",
+   "archive_dir": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+   "bytes": 487211443,
+   "sha256": "1495e91b59d7fc53ddca91f3431758ec99f8fa253fdb0e1e851be0f72b14b0f9",
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "whisper-tiny",
+   "role": "speech",
+   "name": "Whisper tiny",
+   "family": "whisper",
+   "languages": [
+    "en",
+    "hi",
+    "bn",
+    "ta",
+    "te",
+    "mr",
+    "gu",
+    "kn",
+    "ml",
+    "pa",
+    "ur",
+    "ne",
+    "si",
+    "es",
+    "fr",
+    "de",
+    "it",
+    "pt",
+    "nl",
+    "ru",
+    "uk",
+    "pl",
+    "cs",
+    "ro",
+    "hu",
+    "el",
+    "sv",
+    "da",
+    "fi",
+    "no",
+    "tr",
+    "ar",
+    "fa",
+    "he",
+    "zh",
+    "ja",
+    "ko",
+    "vi",
+    "th",
+    "id",
+    "ms",
+    "tl",
+    "sw",
+    "af",
+    "bg",
+    "hr",
+    "et",
+    "lv",
+    "lt",
+    "mt",
+    "sk",
+    "sl"
+   ],
+   "description": "Small and multilingual. Rough, but quick.",
+   "license": "MIT",
+   "speed": "Fast",
+   "curated": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-tiny.tar.bz2",
+   "archive_dir": "sherpa-onnx-whisper-tiny",
+   "bytes": 116204861,
+   "sha256": null,
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "whisper-base",
+   "role": "speech",
+   "name": "Whisper base",
+   "family": "whisper",
+   "languages": [
+    "en",
+    "hi",
+    "bn",
+    "ta",
+    "te",
+    "mr",
+    "gu",
+    "kn",
+    "ml",
+    "pa",
+    "ur",
+    "ne",
+    "si",
+    "es",
+    "fr",
+    "de",
+    "it",
+    "pt",
+    "nl",
+    "ru",
+    "uk",
+    "pl",
+    "cs",
+    "ro",
+    "hu",
+    "el",
+    "sv",
+    "da",
+    "fi",
+    "no",
+    "tr",
+    "ar",
+    "fa",
+    "he",
+    "zh",
+    "ja",
+    "ko",
+    "vi",
+    "th",
+    "id",
+    "ms",
+    "tl",
+    "sw",
+    "af",
+    "bg",
+    "hr",
+    "et",
+    "lv",
+    "lt",
+    "mt",
+    "sk",
+    "sl"
+   ],
+   "description": "Multilingual, including Hindi, Bengali, Tamil, Telugu and Marathi.",
+   "license": "MIT",
+   "speed": "Fast",
+   "curated": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-base.tar.bz2",
+   "archive_dir": "sherpa-onnx-whisper-base",
+   "bytes": 207557382,
+   "sha256": null,
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "whisper-small",
+   "role": "speech",
+   "name": "Whisper small",
+   "family": "whisper",
+   "languages": [
+    "en",
+    "hi",
+    "bn",
+    "ta",
+    "te",
+    "mr",
+    "gu",
+    "kn",
+    "ml",
+    "pa",
+    "ur",
+    "ne",
+    "si",
+    "es",
+    "fr",
+    "de",
+    "it",
+    "pt",
+    "nl",
+    "ru",
+    "uk",
+    "pl",
+    "cs",
+    "ro",
+    "hu",
+    "el",
+    "sv",
+    "da",
+    "fi",
+    "no",
+    "tr",
+    "ar",
+    "fa",
+    "he",
+    "zh",
+    "ja",
+    "ko",
+    "vi",
+    "th",
+    "id",
+    "ms",
+    "tl",
+    "sw",
+    "af",
+    "bg",
+    "hr",
+    "et",
+    "lv",
+    "lt",
+    "mt",
+    "sk",
+    "sl"
+   ],
+   "description": "More accurate multilingual dictation. Needs a recent computer.",
+   "license": "MIT",
+   "speed": "Medium",
+   "curated": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2",
+   "archive_dir": "sherpa-onnx-whisper-small",
+   "bytes": 639387718,
+   "sha256": null,
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "whisper-turbo",
+   "role": "speech",
+   "name": "Whisper large-v3 turbo",
+   "family": "whisper",
+   "languages": [
+    "en",
+    "hi",
+    "bn",
+    "ta",
+    "te",
+    "mr",
+    "gu",
+    "kn",
+    "ml",
+    "pa",
+    "ur",
+    "ne",
+    "si",
+    "es",
+    "fr",
+    "de",
+    "it",
+    "pt",
+    "nl",
+    "ru",
+    "uk",
+    "pl",
+    "cs",
+    "ro",
+    "hu",
+    "el",
+    "sv",
+    "da",
+    "fi",
+    "no",
+    "tr",
+    "ar",
+    "fa",
+    "he",
+    "zh",
+    "ja",
+    "ko",
+    "vi",
+    "th",
+    "id",
+    "ms",
+    "tl",
+    "sw",
+    "af",
+    "bg",
+    "hr",
+    "et",
+    "lv",
+    "lt",
+    "mt",
+    "sk",
+    "sl"
+   ],
+   "description": "The most accurate multilingual Whisper that still feels quick.",
+   "license": "MIT",
+   "speed": "Slow",
+   "curated": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-turbo.tar.bz2",
+   "archive_dir": "sherpa-onnx-whisper-turbo",
+   "bytes": 563790207,
+   "sha256": null,
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "whisper-distil-large-v3.5",
+   "role": "speech",
+   "name": "Distil-Whisper large-v3.5",
+   "family": "whisper",
+   "languages": [
+    "en"
+   ],
+   "description": "Large-model accuracy for English at a fraction of the cost.",
+   "license": "MIT",
+   "speed": "Medium",
+   "curated": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-distil-large-v3.5.tar.bz2",
+   "archive_dir": "sherpa-onnx-whisper-distil-large-v3.5",
+   "bytes": 528659059,
+   "sha256": "ec874c7346d24ef8063e05430ede616d66d80a410360283099d0bdf659187b1d",
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "sense-voice",
+   "role": "speech",
+   "name": "SenseVoice small",
+   "family": "sense_voice",
+   "languages": [
+    "zh",
+    "en",
+    "ja",
+    "ko",
+    "yue"
+   ],
+   "description": "Fast Chinese, Cantonese, English, Japanese and Korean.",
+   "license": "FunASR model license (check its terms)",
+   "speed": "Very fast",
+   "curated": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09.tar.bz2",
+   "archive_dir": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09",
+   "bytes": 165783878,
+   "sha256": "7305f7905bfcf77fa0b39388a313f3da35c68d971661a65475b56fb2162c8e63",
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "omnilingual-300m",
+   "role": "speech",
+   "name": "Omnilingual ASR 300M",
+   "family": "omnilingual",
+   "languages": [
+    "af",
+    "am",
+    "ar",
+    "as",
+    "az",
+    "be",
+    "bg",
+    "bn",
+    "ca",
+    "cs",
+    "cy",
+    "da",
+    "de",
+    "el",
+    "en",
+    "es",
+    "et",
+    "eu",
+    "fa",
+    "fi",
+    "fr",
+    "ga",
+    "gl",
+    "gu",
+    "ha",
+    "he",
+    "hi",
+    "hr",
+    "hu",
+    "hy",
+    "id",
+    "ig",
+    "is",
+    "it",
+    "ja",
+    "ka",
+    "kk",
+    "km",
+    "kn",
+    "ko",
+    "lo",
+    "lt",
+    "lv",
+    "ml",
+    "mn",
+    "mr",
+    "ms",
+    "mt",
+    "my",
+    "ne",
+    "nl",
+    "no",
+    "or",
+    "pa",
+    "pl",
+    "ps",
+    "pt",
+    "ro",
+    "ru",
+    "sd",
+    "si",
+    "sk",
+    "sl",
+    "so",
+    "sr",
+    "sv",
+    "sw",
+    "ta",
+    "te",
+    "th",
+    "tl",
+    "tr",
+    "uk",
+    "ur",
+    "uz",
+    "vi",
+    "xh",
+    "yo",
+    "zh",
+    "zu"
+   ],
+   "description": "Hears 1,600 languages, 80 of them listed in Bingsu, including most Indian languages. No punctuation.",
+   "license": "Apache-2.0 (check the model card)",
+   "speed": "Fast",
+   "curated": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-v2-int8-2026-02-05.tar.bz2",
+   "archive_dir": "sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-v2-int8-2026-02-05",
+   "bytes": 292313120,
+   "sha256": "951b32409aade32bd525310bb39e9666773ba3fc611a39e817f620936d76c631",
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "pocket-tts",
+   "role": "voice",
+   "name": "Pocket TTS",
+   "family": "pocket",
+   "languages": [
+    "en"
+   ],
+   "description": "Natural English voices from short reference clips.",
+   "license": "Code MIT; weights CC-BY-4.0; no voice cloning without consent",
+   "speed": "Fast",
+   "curated": true,
+   "voices": [
+    {
+     "name": "Bria",
+     "file": "bria.wav"
+    },
+    {
+     "name": "Juniper",
+     "file": "juniper.wav"
+    },
+    {
+     "name": "Arlo",
+     "file": "arlo.wav"
+    }
+   ],
+   "extras": [
+    {
+     "path": "voices/juniper.wav",
+     "url": "https://huggingface.co/kyutai/tts-voices/resolve/main/voice-donations/0a67_enhanced.wav",
+     "sha256": "f3d11f89eb6ee77ca0ab1ceed734755d0fff3d2791050cb4fe20428e0f6a76b3"
+    },
+    {
+     "path": "voices/arlo.wav",
+     "url": "https://huggingface.co/kyutai/tts-voices/resolve/main/voice-donations/1410_enhanced.wav",
+     "sha256": "e566765a7053fbdcb113bd9ba104bfe186c4321a2e243c598380cdc7af01213d"
+    }
+   ],
+   "copy": [
+    {
+     "from": "test_wavs/bria.wav",
+     "to": "voices/bria.wav"
+    }
+   ],
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-pocket-tts-int8-2026-01-26.tar.bz2",
+   "archive_dir": "sherpa-onnx-pocket-tts-int8-2026-01-26",
+   "bytes": 98336520,
+   "sha256": "2f3b88823cbbb9bf0b2477ec8ae7b3fec417b3a87b6bb5f256dba66f2ad967cb",
+   "has_speed": false,
+   "note": null
+  },
+  {
+   "id": "kokoro-multi",
+   "role": "voice",
+   "name": "Kokoro",
+   "family": "kokoro",
+   "languages": [
+    "en"
+   ],
+   "description": "Expressive English voices.",
+   "license": "Apache-2.0",
+   "speed": "Medium",
+   "curated": true,
+   "voices": [
+    {
+     "name": "Heart",
+     "sid": 3,
+     "lang": "en"
+    },
+    {
+     "name": "Michael",
+     "sid": 16,
+     "lang": "en"
+    },
+    {
+     "name": "Emma",
+     "sid": 21,
+     "lang": "en"
+    }
+   ],
+   "has_speed": true,
+   "note": "Speaker ids follow the alphabetical voice list in sherpa-onnx's docs; listen once after download to confirm. Hindi voices exist in this model but need a per-language engine; Piper covers Hindi for now.",
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2",
+   "archive_dir": "kokoro-int8-multi-lang-v1_0",
+   "bytes": 132353410,
+   "sha256": "72c347230107ef8a31098ec4d468a605244beef5f1ed00db97efa13518800653",
+   "extras": [],
+   "copy": []
+  },
+  {
+   "id": "kitten-nano",
+   "role": "voice",
+   "name": "Kitten nano",
+   "family": "kitten",
+   "languages": [
+    "en"
+   ],
+   "description": "A tiny English model with eight voices.",
+   "license": "Apache-2.0",
+   "speed": "Very fast",
+   "curated": true,
+   "voices": [
+    {
+     "name": "Kai",
+     "sid": 0
+    },
+    {
+     "name": "Kiki",
+     "sid": 1
+    },
+    {
+     "name": "Theo",
+     "sid": 2
+    },
+    {
+     "name": "Tess",
+     "sid": 3
+    },
+    {
+     "name": "Milo",
+     "sid": 4
+    },
+    {
+     "name": "Mira",
+     "sid": 5
+    },
+    {
+     "name": "Owen",
+     "sid": 6
+    },
+    {
+     "name": "Opal",
+     "sid": 7
+    }
+   ],
+   "has_speed": true,
+   "note": "Voice names are Bingsu's; sids 0-7 are expr-voice-2-m, 2-f, 3-m, 3-f, 4-m, 4-f, 5-m, 5-f.",
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kitten-nano-en-v0_2-fp16.tar.bz2",
+   "archive_dir": "kitten-nano-en-v0_2-fp16",
+   "bytes": 26586708,
+   "sha256": "0345a8a2f4a710cb8f7912c9a731ded8b3e1e69b33a871efa95c2e64651518fe",
+   "extras": [],
+   "copy": []
+  },
+  {
+   "id": "piper-en_US-lessac",
+   "role": "voice",
+   "name": "Piper Lessac (US English)",
+   "family": "piper",
+   "languages": [
+    "en"
+   ],
+   "description": "A light US English voice that runs anywhere.",
+   "license": "Piper voice (see MODEL_CARD in its folder)",
+   "speed": "Very fast",
+   "curated": true,
+   "voices": [
+    {
+     "name": "Lessac",
+     "sid": 0,
+     "lang": "en"
+    }
+   ],
+   "has_speed": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-lessac-medium-int8.tar.bz2",
+   "archive_dir": "vits-piper-en_US-lessac-medium-int8",
+   "bytes": 20969179,
+   "sha256": "f1c6d0295cf16087b05f80fdca5b44daca5cd78e2c425d419a42ba34929805f9",
+   "extras": [],
+   "copy": [],
+   "note": null
+  },
+  {
+   "id": "piper-en_US-ryan",
+   "role": "voice",
+   "name": "Piper Ryan (US English)",
+   "family": "piper",
+   "languages": [
+    "en"
+   ],
+   "description": "A light US English voice that runs anywhere.",
+   "license": "Piper voice (see MODEL_CARD in its folder)",
+   "speed": "Very fast",
+   "curated": true,
+   "voices": [
+    {
+     "name": "Ryan",
+     "sid": 0,
+     "lang": "en"
+    }
+   ],
+   "has_speed": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-ryan-medium-int8.tar.bz2",
+   "archive_dir": "vits-piper-en_US-ryan-medium-int8",
+   "bytes": 21083446,
+   "sha256": "376eb489d42e98cb49f0e13a633e8d88580bd247ed8aacc298a733210404f771",
+   "extras": [],
+   "copy": [],
+   "note": null
+  },
+  {
+   "id": "piper-en_US-amy",
+   "role": "voice",
+   "name": "Piper Amy (US English)",
+   "family": "piper",
+   "languages": [
+    "en"
+   ],
+   "description": "A light US English voice that runs anywhere.",
+   "license": "Piper voice (see MODEL_CARD in its folder)",
+   "speed": "Very fast",
+   "curated": true,
+   "voices": [
+    {
+     "name": "Amy",
+     "sid": 0,
+     "lang": "en"
+    }
+   ],
+   "has_speed": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-amy-low-int8.tar.bz2",
+   "archive_dir": "vits-piper-en_US-amy-low-int8",
+   "bytes": 21099246,
+   "sha256": "93070ac9fadf512e56c46bdd0c5d2ce96b424fdc4e683d560167410bd2c4df7d",
+   "extras": [],
+   "copy": [],
+   "note": null
+  },
+  {
+   "id": "piper-en_GB-alba",
+   "role": "voice",
+   "name": "Piper Alba (British English)",
+   "family": "piper",
+   "languages": [
+    "en"
+   ],
+   "description": "A light British English voice that runs anywhere.",
+   "license": "Piper voice (see MODEL_CARD in its folder)",
+   "speed": "Very fast",
+   "curated": true,
+   "voices": [
+    {
+     "name": "Alba",
+     "sid": 0,
+     "lang": "en"
+    }
+   ],
+   "has_speed": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_GB-alba-medium-int8.tar.bz2",
+   "archive_dir": "vits-piper-en_GB-alba-medium-int8",
+   "bytes": 21104326,
+   "sha256": "f7581d123ae977f64f3032bb247d4deeac8440e881d918d36fdd36d8f1030fb7",
+   "extras": [],
+   "copy": [],
+   "note": null
+  },
+  {
+   "id": "piper-en_GB-cori",
+   "role": "voice",
+   "name": "Piper Cori (British English)",
+   "family": "piper",
+   "languages": [
+    "en"
+   ],
+   "description": "A light British English voice that runs anywhere.",
+   "license": "Piper voice (see MODEL_CARD in its folder)",
+   "speed": "Very fast",
+   "curated": true,
+   "voices": [
+    {
+     "name": "Cori",
+     "sid": 0,
+     "lang": "en"
+    }
+   ],
+   "has_speed": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_GB-cori-medium-int8.tar.bz2",
+   "archive_dir": "vits-piper-en_GB-cori-medium-int8",
+   "bytes": 20768736,
+   "sha256": "169ca8aff3adb271f009a4924c99928a811dbf2b52eaca2dbb460e8c34478c93",
+   "extras": [],
+   "copy": [],
+   "note": null
+  },
+  {
+   "id": "piper-hi_IN-priyamvada",
+   "role": "voice",
+   "name": "Piper Priyamvada (Hindi)",
+   "family": "piper",
+   "languages": [
+    "hi"
+   ],
+   "description": "A light Hindi voice that runs anywhere.",
+   "license": "Piper voice (see MODEL_CARD in its folder)",
+   "speed": "Very fast",
+   "curated": true,
+   "voices": [
+    {
+     "name": "Priyamvada",
+     "sid": 0,
+     "lang": "hi"
+    }
+   ],
+   "has_speed": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-hi_IN-priyamvada-medium-int8.tar.bz2",
+   "archive_dir": "vits-piper-hi_IN-priyamvada-medium-int8",
+   "bytes": 21097319,
+   "sha256": "2997c7bbc211e524af83dfdffe7712942f10bd76c079a526af2e09d1f36a92f2",
+   "extras": [],
+   "copy": [],
+   "note": null
+  },
+  {
+   "id": "piper-hi_IN-rohan",
+   "role": "voice",
+   "name": "Piper Rohan (Hindi)",
+   "family": "piper",
+   "languages": [
+    "hi"
+   ],
+   "description": "A light Hindi voice that runs anywhere.",
+   "license": "Piper voice (see MODEL_CARD in its folder)",
+   "speed": "Very fast",
+   "curated": true,
+   "voices": [
+    {
+     "name": "Rohan",
+     "sid": 0,
+     "lang": "hi"
+    }
+   ],
+   "has_speed": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-hi_IN-rohan-medium-int8.tar.bz2",
+   "archive_dir": "vits-piper-hi_IN-rohan-medium-int8",
+   "bytes": 21064499,
+   "sha256": "b306822fe16516d3c882e070a7205d781524bd9e8f2d121c3da3e504afe20e05",
+   "extras": [],
+   "copy": [],
+   "note": null
+  },
+  {
+   "id": "piper-ml_IN-meera",
+   "role": "voice",
+   "name": "Piper Meera (Malayalam)",
+   "family": "piper",
+   "languages": [
+    "ml"
+   ],
+   "description": "A light Malayalam voice that runs anywhere.",
+   "license": "Piper voice (see MODEL_CARD in its folder)",
+   "speed": "Very fast",
+   "curated": true,
+   "voices": [
+    {
+     "name": "Meera",
+     "sid": 0,
+     "lang": "ml"
+    }
+   ],
+   "has_speed": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ml_IN-meera-medium-int8.tar.bz2",
+   "archive_dir": "vits-piper-ml_IN-meera-medium-int8",
+   "bytes": 21112290,
+   "sha256": "e4e87086c39c477a538cf42e8a3337f6d6ebce8ef2b2e6dfa61bc28b129d341c",
+   "extras": [],
+   "copy": [],
+   "note": null
+  },
+  {
+   "id": "piper-ml_IN-arjun",
+   "role": "voice",
+   "name": "Piper Arjun (Malayalam)",
+   "family": "piper",
+   "languages": [
+    "ml"
+   ],
+   "description": "A light Malayalam voice that runs anywhere.",
+   "license": "Piper voice (see MODEL_CARD in its folder)",
+   "speed": "Very fast",
+   "curated": true,
+   "voices": [
+    {
+     "name": "Arjun",
+     "sid": 0,
+     "lang": "ml"
+    }
+   ],
+   "has_speed": true,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ml_IN-arjun-medium-int8.tar.bz2",
+   "archive_dir": "vits-piper-ml_IN-arjun-medium-int8",
+   "bytes": 20838242,
+   "sha256": "4d0b2a58157604b589cddc54884ffd2618b097d15155b254c34bd21830659832",
+   "extras": [],
+   "copy": [],
+   "note": null
+  },
+  {
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null,
+   "id": "llama-server-macos-arm64",
+   "role": "engine",
+   "name": "llama.cpp server (b12503)",
+   "family": "llama",
+   "languages": [
+    "*"
+   ],
+   "description": "Runs the notes model on this Mac. A separate process, so it can't take a recording down with it.",
+   "license": "MIT",
+   "speed": "Fast",
+   "curated": true,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12503/llama-b12503-bin-macos-arm64.tar.gz",
+   "archive_dir": "llama-b12503",
+   "bytes": 17282183,
+   "sha256": "e88d7e91198d0de6ceb3d33711ac01ee0d5b519cd9ba4e81854e3bba84f22214"
+  },
+  {
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null,
+   "id": "llama-server-windows-x64",
+   "role": "engine",
+   "name": "llama.cpp server (b12503)",
+   "family": "llama",
+   "languages": [
+    "*"
+   ],
+   "description": "Runs the notes model on this PC. A separate process, so it can't take a recording down with it.",
+   "license": "MIT",
+   "speed": "Fast",
+   "curated": true,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12503/llama-b12503-bin-win-cpu-x64.zip",
+   "archive_dir": "llama-b12503",
+   "bytes": 25521102,
+   "sha256": "64bee9b6fece8e66c665c40290cbb84706af23c670041d024b56a71a39859d77"
+  },
+  {
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null,
+   "id": "llama-server-linux-x64",
+   "role": "engine",
+   "name": "llama.cpp server (b12503)",
+   "family": "llama",
+   "languages": [
+    "*"
+   ],
+   "description": "Runs the notes model on this computer. A separate process, so it can't take a recording down with it.",
+   "license": "MIT",
+   "speed": "Fast",
+   "curated": true,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12503/llama-b12503-bin-ubuntu-x64.tar.gz",
+   "archive_dir": "llama-b12503",
+   "bytes": 23784463,
+   "sha256": "0d585f8a78ffdfdc4f6303a089aaa1379c15323b33483b6548c85c774a376a9d"
+  },
+  {
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null,
+   "id": "gemma-4-e2b",
+   "role": "llm",
+   "name": "Gemma 4 E2B",
+   "family": "gemma4",
+   "languages": [
+    "*"
+   ],
+   "description": "Summaries and answers on a Mac with 8 GB of memory.",
+   "license": "Apache-2.0",
+   "speed": "Fast",
+   "curated": true,
+   "url": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/resolve/675cff42a74c774d6cb76f76d8eacb49b48c9b93/gemma-4-E2B_q4_0-it.gguf",
+   "archive_dir": "",
+   "bytes": 3349516256,
+   "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
+   "min_ram_gb": 8
+  },
+  {
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null,
+   "id": "gemma-4-e4b",
+   "role": "llm",
+   "name": "Gemma 4 E4B",
+   "family": "gemma4",
+   "languages": [
+    "*"
+   ],
+   "description": "Better summaries and answers. The default with 16 GB of memory or more.",
+   "license": "Apache-2.0",
+   "speed": "Medium",
+   "curated": true,
+   "url": "https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf/resolve/4b4a2c1d584be7264f87aac328a1bc739ce81b6c/gemma-4-E4B_q4_0-it.gguf",
+   "archive_dir": "",
+   "bytes": 5154941280,
+   "sha256": "676c35070db6dbe52f93e9c864ee0fba4eddea94b9c875d9cb10daff453fbaee",
+   "min_ram_gb": 16
+  },
+  {
+   "voices": [],
+   "extras": [],
+   "copy": [],
+   "has_speed": false,
+   "note": null,
+   "id": "gpt-oss-20b",
+   "role": "llm",
+   "name": "gpt-oss 20B",
+   "family": "gpt-oss",
+   "languages": [
+    "*"
+   ],
+   "description": "The strongest option, for Macs with 32 GB of memory or more.",
+   "license": "Apache-2.0",
+   "speed": "Slow",
+   "curated": true,
+   "url": "https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-MXFP4.gguf",
+   "archive_dir": "",
+   "bytes": 12109566624,
+   "sha256": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901",
+   "min_ram_gb": 32
+  }
+ ],
+ "picks": {
+  "en": {
+   "recommended": "moonshine-base-en",
+   "faster": "moonshine-tiny-en",
+   "accurate": "parakeet-tdt-v2",
+   "voice": "pocket-tts"
+  },
+  "hi": {
+   "recommended": "whisper-base",
+   "faster": "omnilingual-300m",
+   "accurate": "whisper-turbo",
+   "voice": "piper-hi_IN-priyamvada"
+  },
+  "*": {
+   "recommended": "whisper-base",
+   "faster": "whisper-tiny",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "bn": {
+   "recommended": "whisper-base",
+   "faster": "omnilingual-300m",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "ta": {
+   "recommended": "whisper-base",
+   "faster": "omnilingual-300m",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "te": {
+   "recommended": "whisper-base",
+   "faster": "omnilingual-300m",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "mr": {
+   "recommended": "whisper-base",
+   "faster": "omnilingual-300m",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "gu": {
+   "recommended": "whisper-base",
+   "faster": "omnilingual-300m",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "kn": {
+   "recommended": "whisper-base",
+   "faster": "omnilingual-300m",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "ml": {
+   "recommended": "whisper-base",
+   "faster": "omnilingual-300m",
+   "accurate": "whisper-turbo",
+   "voice": "piper-ml_IN-meera"
+  },
+  "pa": {
+   "recommended": "whisper-base",
+   "faster": "omnilingual-300m",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "ur": {
+   "recommended": "whisper-base",
+   "faster": "omnilingual-300m",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "ne": {
+   "recommended": "whisper-base",
+   "faster": "omnilingual-300m",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "bg": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "hr": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "cs": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "da": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "nl": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "et": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "fi": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "fr": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "de": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "el": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "hu": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "it": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "lv": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "lt": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "mt": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "pl": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "pt": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "ro": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "sk": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "sl": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "es": {
+   "recommended": "moonshine-base-es",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "sv": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "ru": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "uk": {
+   "recommended": "parakeet-tdt-v3",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "ja": {
+   "recommended": "moonshine-base-ja",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "zh": {
+   "recommended": "sense-voice",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "ar": {
+   "recommended": "moonshine-base-ar",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "vi": {
+   "recommended": "moonshine-base-vi",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  },
+  "ko": {
+   "recommended": "sense-voice",
+   "faster": "whisper-base",
+   "accurate": "whisper-turbo",
+   "voice": "kokoro-multi"
+  }
+ }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><title>Bingsu</title><defs>
+<linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4F7"/><stop offset="1" stop-color="#F8D2DF"/></linearGradient>
+<linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2457A"/><stop offset=".55" stop-color="#C92A62"/><stop offset="1" stop-color="#9C1A48"/></linearGradient>
+<linearGradient id="inside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E1239"/><stop offset="1" stop-color="#A51E4F"/></linearGradient>
+<radialGradient id="ice" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#FBF4F6"/><stop offset="1" stop-color="#EBD9DF"/></radialGradient>
+<linearGradient id="syrup" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9AFC8"/><stop offset="1" stop-color="#E9649A"/></linearGradient>
+<radialGradient id="berry" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FF7393"/><stop offset=".6" stop-color="#E5305A"/><stop offset="1" stop-color="#B8173F"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#66C785"/><stop offset="1" stop-color="#2E8550"/></linearGradient>
+<radialGradient id="blush"><stop offset="0" stop-color="#F98FB2" stop-opacity=".9"/><stop offset="1" stop-color="#F98FB2" stop-opacity="0"/></radialGradient>
+<radialGradient id="shadow"><stop offset="0" stop-color="#9C1A48" stop-opacity=".32"/><stop offset="1" stop-color="#9C1A48" stop-opacity="0"/></radialGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".75"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+</defs><path fill="#FFFFFF" stroke="#F2C9D6" stroke-width="5" d="M44 168C44 94 82 52 128 52C174 52 212 94 212 168Z"/><path fill="#F28AAE" d="M52 110C58 76 90 52 128 52C166 52 198 76 204 110C194 124 178 124 170 108C160 126 140 126 128 110C116 126 96 126 86 108C78 124 62 124 52 110Z"/><path fill="#E23B62" d="M100 30C100 20 112 14 128 14C144 14 156 20 156 30C156 44 142 56 128 60C114 56 100 44 100 30Z"/><path fill="#3E9E68" d="M108 18C116 12 122 10 128 4C134 10 140 12 148 18C136 22 120 22 108 18Z"/><circle cx="98" cy="136" r="17" fill="#3B2A33"/><circle cx="158" cy="136" r="17" fill="#3B2A33"/><circle cx="92" cy="130" r="6" fill="#FFFFFF"/><circle cx="152" cy="130" r="6" fill="#FFFFFF"/><path fill="#C92A62" d="M30 162C30 200 76 232 128 232C180 232 226 200 226 162Z"/></svg>

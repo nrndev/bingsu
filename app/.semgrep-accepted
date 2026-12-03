@@ -1,0 +1,7 @@
+# Semgrep rules accepted after review (docs/SECURITY.md). One rule id per line, then the reason.
+# scripts/security.sh passes each as --exclude-rule; any other finding fails the check.
+# These four are INFO-level audit rules that flag every use of an API, not a bug.
+rust.lang.security.temp-dir.temp-dir          # Tests' scratch folders, and the AI CLIs' empty working folder (llm.rs private_dir: new, 0700, refused if the name is taken, since Linux's /tmp is shared). Nothing secret is written there.
+rust.lang.security.unsafe-usage.unsafe-usage  # FFI to OS APIs only: macOS frameworks (Accessibility, AVFoundation, Core Audio, CoreFoundation) and Win32 window and process queries (desktop.rs); reviewed, no pointers from the UI.
+rust.lang.security.current-exe.current-exe    # Only shown in Settings as the `bingsu --mcp` command to copy; never used to decide anything.
+rust.lang.security.args.args                  # Reads the --background and --mcp switches; no security decision depends on argv[0].

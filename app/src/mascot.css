@@ -1,0 +1,53 @@
+/* The mascot's motion. Generated with the logo kit (design/logo/kit_motion.py); copy it again from
+   design/logo/kit/mockup-mascot.json if the kit changes. */
+.mascot { overflow: visible; }
+.mascot .m-eyes, .mascot .m-brows, .mascot .m-berry, .mascot .m-bubble, .mascot .m-snot, .mascot .m-drop,
+.mascot .m-burst > g, .mascot .m-sparkles > g, .mascot .m-notes > g, .mascot .m-zz > g, .mascot .m-dots > circle { transform-box: fill-box; transform-origin: center; }
+@keyframes m-blink { 0%, 90%, 100% { transform: none; } 92% { transform: scaleY(.1); } 94% { transform: none; } 96.5% { transform: scaleY(.1); } 98% { transform: none; } }
+@keyframes m-breathe { 50% { transform: translateY(1%) scale(1.01, .99); } }
+@keyframes m-sway { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@keyframes m-twinkle { 0%, 55%, 100% { opacity: 0; transform: scale(.3); } 72% { opacity: 1; transform: scale(1) rotate(25deg); } }
+@keyframes m-bob { 50% { transform: translateY(-1.5%) scale(1.02); } }
+@keyframes m-note { 0% { opacity: 0; transform: translateY(10px) rotate(-12deg); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-24px) rotate(12deg); } }
+@keyframes m-dot { 0%, 100% { opacity: .3; transform: none; } 50% { opacity: 1; transform: translateY(-2px); } }
+@keyframes m-drift { 50% { transform: translate(2px, -3px); } }
+@keyframes m-glance { 0%, 35% { transform: none; } 45%, 80% { transform: translateX(-5px); } 90%, 100% { transform: none; } }
+@keyframes m-browup { 0%, 40%, 60%, 100% { transform: none; } 48%, 52% { transform: translateY(-3px); } }
+@keyframes m-hop { 0%, 60%, 100% { transform: none; } 20% { transform: translateY(-4%) scale(.98, 1.03); } 35% { transform: scale(1.03, .97); } }
+@keyframes m-burst { 0% { opacity: 0; transform: translateY(8px) scale(.4); } 25% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: translateY(-18px) scale(1.1) rotate(18deg); } }
+@keyframes m-snot { 0%, 100% { transform: scale(.55); } 50% { transform: scale(1.12); } }
+@keyframes m-zz { 0% { opacity: 0; transform: translate(-4px, 6px) scale(.7); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -12px) scale(1.1); } }
+@keyframes m-tremble { 0%, 70%, 100% { transform: none; } 74% { transform: translateX(-1%); } 78% { transform: translateX(1%); } 82% { transform: translateX(-.6%); } 86% { transform: none; } }
+@keyframes m-drip { 0% { opacity: 0; transform: translateY(-6px) scale(.6); } 20% { opacity: 1; transform: none; } 80% { opacity: 1; transform: translateY(10px); } 100% { opacity: 0; transform: translateY(14px); } }
+@keyframes m-twitch { 0%, 60%, 100% { transform: none; } 66% { transform: translateY(-2px); } 72% { transform: none; } }
+@keyframes m-giggle { 0% { transform: none; } 12% { transform: translateY(-6%) rotate(-8deg) scale(1.05, .96); } 28% { transform: rotate(7deg) scale(.97, 1.04); }
+  44% { transform: translateY(-3%) rotate(-6deg); } 60% { transform: rotate(4deg); } 76% { transform: rotate(-2deg); } 100% { transform: none; } }
+.m-idle { animation: m-breathe 4s ease-in-out infinite; transform-origin: 50% 90%; }
+.m-idle .m-eyes { animation: m-blink 5.2s infinite; }
+.m-idle .m-berry { animation: m-sway 4s ease-in-out infinite; transform-origin: 50% 100%; }
+.m-idle .m-sparkles > g { animation: m-twinkle 3.6s ease-in-out infinite; }
+.m-idle .m-sparkles > g:nth-child(2) { animation-delay: 1.2s; } .m-idle .m-sparkles > g:nth-child(3) { animation-delay: 2.4s; }
+.m-listening { animation: m-bob 1s ease-in-out infinite; transform-origin: 50% 90%; }
+.m-listening .m-eyes { animation: m-blink 7s infinite; }
+.m-listening .m-notes > g { animation: m-note 2.4s ease-out infinite; } .m-listening .m-notes > g:nth-child(2) { animation-delay: 1.2s; }
+.m-thinking .m-dots > circle { animation: m-dot 1.2s infinite; }
+.m-thinking .m-dots > circle:nth-child(2) { animation-delay: .2s; } .m-thinking .m-dots > circle:nth-child(3) { animation-delay: .4s; }
+.m-thinking .m-bubble { animation: m-drift 3s ease-in-out infinite; }
+.m-thinking .m-eyes { animation: m-glance 4s ease-in-out infinite; }
+.m-thinking .m-brows { animation: m-browup 4s ease-in-out infinite; }
+.m-happy { animation: m-hop 1.6s cubic-bezier(.34, 1.56, .64, 1) infinite; transform-origin: 50% 90%; }
+.m-happy .m-burst > g, .m-giggle .m-burst > g { animation: m-burst 1.6s ease-out infinite; }
+.m-happy .m-burst > g:nth-child(2), .m-giggle .m-burst > g:nth-child(2) { animation-delay: .15s; }
+.m-happy .m-burst > g:nth-child(3), .m-giggle .m-burst > g:nth-child(3) { animation-delay: .3s; }
+.m-happy .m-burst > g:nth-child(4), .m-giggle .m-burst > g:nth-child(4) { animation-delay: .45s; }
+.m-happy .m-burst > g:nth-child(5), .m-giggle .m-burst > g:nth-child(5) { animation-delay: .6s; }
+.m-giggle .m-burst > g:nth-child(6) { animation-delay: .2s; } .m-giggle .m-burst > g:nth-child(7) { animation-delay: .5s; }
+.m-sleepy { animation: m-breathe 3.6s ease-in-out infinite; transform-origin: 50% 90%; }
+.m-sleepy .m-snot { animation: m-snot 3.6s ease-in-out infinite; }
+.m-sleepy .m-zz > g { animation: m-zz 3s ease-out infinite; } .m-sleepy .m-zz > g:nth-child(2) { animation-delay: .6s; } .m-sleepy .m-zz > g:nth-child(3) { animation-delay: 1.2s; }
+.m-worried { animation: m-tremble 2.6s ease-in-out infinite; }
+.m-worried .m-drop { animation: m-drip 2.6s ease-in infinite; }
+.m-worried .m-brows { animation: m-twitch 2.6s ease-in-out infinite; }
+.mascot.giggle { animation: m-giggle .95s cubic-bezier(.34, 1.56, .64, 1) both; transform-origin: 50% 88%; }
+.m-giggle .m-burst > g { animation-duration: 1s; animation-iteration-count: 1; animation-fill-mode: both; }
+@media (prefers-reduced-motion: reduce) { .mascot, .mascot * { animation: none !important; } }

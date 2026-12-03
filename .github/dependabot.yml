@@ -1,0 +1,34 @@
+# Weekly pull requests that update the Rust crates, the npm packages and the pinned GitHub Actions.
+# Minor and patch updates come grouped, one pull request per kind. A new version waits a week before
+# it's proposed, so a hijacked release has time to be caught. Security updates don't wait.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /app/src-tauri
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      crates:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /app
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      npm:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        update-types: [minor, patch]

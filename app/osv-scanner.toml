@@ -1,0 +1,50 @@
+# Vulnerabilities accepted after review (docs/SECURITY.md has the details). Anything else found in
+# src-tauri/Cargo.lock or package-lock.json fails `npm run security`. Reviewed again 2026-12-04, when
+# Bingsu started shipping on Windows and Linux: every reason below holds on all three.
+
+# zip 2.6.1 is a build-dependency of sherpa-onnx-sys, used only to unpack its iOS archive at build
+# time. Bingsu's own zip (the Windows engine download) is 9.x, which has the fixes.
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0367"
+reason = "Only the build-time copy (sherpa-onnx-sys, iOS archives); Bingsu's own zip is 9.x (SECURITY.md D2)"
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0368"
+reason = "Only the build-time copy (sherpa-onnx-sys, iOS archives); Bingsu's own zip is 9.x (SECURITY.md D2)"
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0369"
+reason = "Only the build-time copy (sherpa-onnx-sys, iOS archives); Bingsu's own zip is 9.x (SECURITY.md D2)"
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0429"
+reason = "Only the build-time copy (sherpa-onnx-sys, iOS archives); Bingsu's own zip is 9.x (SECURITY.md D2)"
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0545"
+reason = "Only the build-time copy (sherpa-onnx-sys, iOS archives); Bingsu's own zip is 9.x (SECURITY.md D2)"
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0548"
+reason = "Only the build-time copy (sherpa-onnx-sys, iOS archives); Bingsu's own zip is 9.x (SECURITY.md D2)"
+
+# glib 0.18 is Tauri's GTK stack on Linux. The unsound code is VariantStrIter, which neither Bingsu
+# nor Tauri, wry, tao, muda or gtk calls. Fixed in glib 0.20, which waits on Tauri moving to gtk 0.20.
+[[IgnoredVulns]]
+id = "GHSA-wrw7-89jp-8q8g"
+reason = "RUSTSEC-2024-0429: glib::VariantStrIter is never called (Linux GTK stack); upgrade with Tauri (SECURITY.md D3)"
+
+# "Unmaintained" notices: no known vulnerability. Revisit when a maintained replacement is a drop-in.
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0370"
+reason = "proc-macro-error, unmaintained; a compile-time macro in the GTK stack (SECURITY.md D3)"
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0371"
+reason = "zbus_names, unmaintained; D-Bus on Linux for notifications, the keyring and Tauri plugins (SECURITY.md D3)"
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0370"
+reason = "zvariant, unmaintained; D-Bus on Linux (SECURITY.md D3)"
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0372"
+reason = "zvariant_derive, unmaintained; D-Bus on Linux (SECURITY.md D3)"
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+reason = "chrono, unmaintained; times for the calendar and the tray (SECURITY.md D3)"
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0555"
+reason = "chrono-tz, unmaintained; the calendar link's time zones (SECURITY.md D3)"

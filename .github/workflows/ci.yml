@@ -1,0 +1,108 @@
+# Tests, on every push to main, every pull request, and before each release (release.yml calls this).
+#   - interface: types and the production build, the npm registry signatures, the unit tests, and every
+#     browser test. Those include the DAST check e2e/security.spec.ts, which fills every page with hostile
+#     text (script tags, event handlers, javascript: links, RTL overrides) and checks that none of it runs.
+#   - rust: clippy with warnings as errors, then the tests, on Mac, Windows and Linux. They include the
+#     DAST checks on the AI-app socket (mcp.rs socket_survives_hostile_input) and the commands (security_tests).
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  interface:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - name: Check the npm packages' registry signatures
+        run: npm audit signatures
+      - name: Types and the production build
+        run: npm run build
+      - name: Unit tests
+        run: npm test
+      - name: Browser tests, with the hostile-text DAST check (in the runner's Google Chrome)
+        env:
+          CI: "true"
+        run: npx playwright test
+
+  rust:
+    name: rust (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            name: mac
+          - os: windows-latest
+            name: windows
+          - os: ubuntu-22.04
+            name: linux
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: app
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+          components: clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: app/src-tauri
+      - name: Linux packages (Tauri, sound, typing)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libssl-dev \
+            libasound2-dev libpulse-dev libxdo-dev patchelf
+      - name: What the Rust build embeds (the interface, and on the Mac the calendar helper)
+        run: |
+          npm ci
+          npm run build
+          if [ "$RUNNER_OS" = macOS ]; then npm run build:helpers; fi
+      - name: Cache the test models
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ci-models
+          key: models-${{ hashFiles('app/scripts/fetch-models.sh') }}
+      - name: Fetch the test models (checked against their SHA-256)
+        run: scripts/fetch-models.sh "$GITHUB_WORKSPACE/ci-models"
+      - name: Clippy, warnings as errors
+        working-directory: app/src-tauri
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Tests (the loopback runs against the real models)
+        working-directory: app/src-tauri
+        env:
+          BINGSU_MODELS_DIR: ${{ github.workspace }}/ci-models
+        run: cargo test --locked

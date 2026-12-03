@@ -1,0 +1,18 @@
+{
+  "bundle": {
+    "targets": [
+      "appimage",
+      "deb"
+    ],
+    "linux": {
+      "deb": {
+        "depends": [
+          "libpulse0"
+        ],
+        "recommends": [
+          "pulseaudio-utils"
+        ]
+      }
+    }
+  }
+}
