@@ -71,7 +71,7 @@ windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_Wind
 [target.'cfg(target_os = "linux")'.dependencies]
 libpulse-binding = "2"
 libpulse-simple-binding = "2"
-x11rb = "0.13"
+x11rb = "0.14"
 
 [profile.release]
 codegen-units = 1
