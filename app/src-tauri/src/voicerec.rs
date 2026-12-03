@@ -184,7 +184,13 @@ mod tests {
             on_level: Arc::new(|_| {}),
         };
         let rec = start("t3".into(), rec_dir.clone(), o).unwrap();
-        std::thread::sleep(std::time::Duration::from_secs_f32(secs / 6.0 + 3.0));
+        // Stop once the WAV (flushed every second) holds the whole file. A fixed wait stopped too early on
+        // a busy CI machine, where the file plays slower than 6x.
+        let recorded = || hound::WavReader::open(wav(&rec_dir)).map_or(0.0, |r| r.duration() as f32 / meeting::RATE as f32);
+        let deadline = Instant::now() + std::time::Duration::from_secs(120);
+        while recorded() < secs && Instant::now() < deadline {
+            std::thread::sleep(std::time::Duration::from_millis(200));
+        }
         let done = rec.finish().unwrap();
         let pieces = words(&done.text);
         let expected: Vec<String> = once.iter().cloned().cycle().take(once.len() * 5).collect();

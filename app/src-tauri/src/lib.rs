@@ -993,7 +993,11 @@ mod sweep_tests {
         let old_note = touch(data.join("notes/a1/note.wav"));
         let new_note = touch(data.join("notes/b2/note.wav"));
         let soon = std::time::UNIX_EPOCH + std::time::Duration::from_millis((now - day) as u64);
-        std::fs::File::open(data.join("notes/b2")).unwrap().set_modified(soon).unwrap();
+        let mut folder = std::fs::OpenOptions::new();
+        folder.read(true);
+        #[cfg(windows)] // Windows opens a folder only with FILE_FLAG_BACKUP_SEMANTICS, and its time needs FILE_WRITE_ATTRIBUTES
+        std::os::windows::fs::OpenOptionsExt::access_mode(std::os::windows::fs::OpenOptionsExt::custom_flags(&mut folder, 0x0200_0000), 0x100);
+        folder.open(data.join("notes/b2")).unwrap().set_modified(soon).unwrap();
 
         sweep_in(&data, &db, Keep { dictations: 30, notes: 30, meetings: 30 }, now);
 
@@ -1031,12 +1035,14 @@ mod security_tests {
 
     #[test]
     fn exports_only_write_their_own_kind_of_file() {
-        assert_eq!(save_path("/Users/you/Desktop/Design review.md", "md").unwrap(), PathBuf::from("/Users/you/Desktop/Design review.md"));
-        assert!(save_path("/Users/you/Desktop/note.WAV", "wav").is_ok());
-        for bad in ["/Users/you/.zshrc", "/Users/you/.zshenv", "/Users/you/Library/LaunchAgents/x.plist", "/Users/you/.ssh/authorized_keys", "/tmp/x.md.command", "/tmp/.md", "relative.md", "", "/tmp/x.wav"] {
-            assert!(save_path(bad, "md").is_err(), "{bad:?}");
+        let home = if cfg!(windows) { "C:/Users/you" } else { "/Users/you" }; // absolute needs a drive on Windows
+        let at = |p: &str| format!("{home}/{p}");
+        assert_eq!(save_path(&at("Desktop/Design review.md"), "md").unwrap(), PathBuf::from(at("Desktop/Design review.md")));
+        assert!(save_path(&at("Desktop/note.WAV"), "wav").is_ok());
+        for bad in [at(".zshrc"), at(".zshenv"), at("Library/LaunchAgents/x.plist"), at(".ssh/authorized_keys"), at("x.md.command"), at(".md"), "relative.md".into(), String::new(), at("x.wav")] {
+            assert!(save_path(&bad, "md").is_err(), "{bad:?}");
         }
-        assert!(save_path("/tmp/x.md", "wav").is_err());
+        assert!(save_path(&at("x.md"), "wav").is_err());
     }
 
     #[test]

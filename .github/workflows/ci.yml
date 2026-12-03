@@ -1,9 +1,12 @@
 # Tests, on every push to main, every pull request, and before each release (release.yml calls this).
-#   - interface: types and the production build, the npm registry signatures, the unit tests, and every
-#     browser test. Those include the DAST check e2e/security.spec.ts, which fills every page with hostile
-#     text (script tags, event handlers, javascript: links, RTL overrides) and checks that none of it runs.
-#   - rust: clippy with warnings as errors, then the tests, on Mac, Windows and Linux. They include the
-#     DAST checks on the AI-app socket (mcp.rs socket_survives_hostile_input) and the commands (security_tests).
+# Everything runs side by side, so the slowest job sets the time:
+#   - interface: types and the production build, the npm registry signatures, the unit tests.
+#   - browser (4 shards): every browser test, a quarter each. They include the DAST check
+#     e2e/security.spec.ts, which fills every page with hostile text (script tags, event handlers,
+#     javascript: links, RTL overrides) and checks that none of it runs.
+#   - rust: clippy with warnings as errors, and the tests, as separate jobs on Mac, Windows and Linux.
+#     The tests include the DAST checks on the AI-app socket (mcp.rs socket_survives_hostile_input)
+#     and the commands (security_tests).
 name: ci
 on:
   push:
@@ -21,7 +24,7 @@ concurrency:
 jobs:
   interface:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: app
@@ -41,25 +44,59 @@ jobs:
         run: npm run build
       - name: Unit tests
         run: npm test
-      - name: Browser tests, with the hostile-text DAST check (in the runner's Google Chrome)
-        env:
-          CI: "true"
-        run: npx playwright test
 
-  rust:
-    name: rust (${{ matrix.name }})
+  browser:
+    name: browser (${{ matrix.shard }}/4)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
+        shard: [1, 2, 3, 4]
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - name: A quarter of the browser tests, with the hostile-text DAST check (in the runner's Google Chrome)
+        env:
+          CI: "true"
+          SHARD: ${{ matrix.shard }}
+        run: npx playwright test --shard="$SHARD/4"
+      - name: Keep the failed tests' traces and page snapshots
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-results-${{ matrix.shard }}
+          path: app/test-results
+          retention-days: 7
+
+  rust:
+    name: rust ${{ matrix.check }} (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [mac, windows, linux]
+        check: [clippy, test]
         include:
-          - os: macos-15
-            name: mac
-          - os: windows-latest
-            name: windows
-          - os: ubuntu-22.04
-            name: linux
+          - name: mac
+            os: macos-15
+          - name: windows
+            os: windows-latest
+          - name: linux
+            os: ubuntu-22.04
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    timeout-minutes: 45
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0" # no debug info: faster to build and link, a smaller cache; panics still say where
     defaults:
       run:
         working-directory: app
@@ -80,6 +117,8 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: app/src-tauri
+          key: ${{ matrix.check }}
+          cache-on-failure: true # a failing run still warms the cache for the fix
       - name: Linux packages (Tauri, sound, typing)
         if: runner.os == 'Linux'
         run: |
@@ -91,17 +130,21 @@ jobs:
           npm ci
           npm run build
           if [ "$RUNNER_OS" = macOS ]; then npm run build:helpers; fi
+      - name: Clippy, warnings as errors
+        if: matrix.check == 'clippy'
+        working-directory: app/src-tauri
+        run: cargo clippy --locked --all-targets -- -D warnings
       - name: Cache the test models
+        if: matrix.check == 'test'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ci-models
           key: models-${{ hashFiles('app/scripts/fetch-models.sh') }}
       - name: Fetch the test models (checked against their SHA-256)
+        if: matrix.check == 'test'
         run: scripts/fetch-models.sh "$GITHUB_WORKSPACE/ci-models"
-      - name: Clippy, warnings as errors
-        working-directory: app/src-tauri
-        run: cargo clippy --locked --all-targets -- -D warnings
       - name: Tests (the loopback runs against the real models)
+        if: matrix.check == 'test'
         working-directory: app/src-tauri
         env:
           BINGSU_MODELS_DIR: ${{ github.workspace }}/ci-models

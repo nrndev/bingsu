@@ -1,9 +1,9 @@
 # Builds Bingsu for Mac, Windows and Linux, and drafts a GitHub release with the three downloads.
 # Runs on a v* tag, or by hand (Actions → release → Run workflow) to try a branch without releasing.
-# The tests (ci.yml) and the security checks (security.yml) run first, and the build waits for both.
-# It never publishes: a person reads the draft and presses Publish. The draft carries SHA256SUMS.txt,
-# an SBOM of every dependency, and a signed build provenance for each file, which anyone can check with
-# `gh attestation verify <file> --repo nrndev/bingsu`.
+# The tests (ci.yml), the security checks (security.yml) and the build run side by side; the draft
+# release is made only when all three pass. It never publishes: a person reads the draft and presses
+# Publish. The draft carries SHA256SUMS.txt, an SBOM of every dependency, and a signed build
+# provenance for each file, which anyone can check with `gh attestation verify <file> --repo nrndev/bingsu`.
 # No caches here: a release builds from a clean slate, so a poisoned cache can't reach a download.
 name: release
 on:
@@ -30,7 +30,6 @@ jobs:
       security-events: write
 
   build:
-    needs: [ci, security]
     strategy:
       fail-fast: false
       matrix:
@@ -91,7 +90,7 @@ jobs:
           if-no-files-found: error
 
   draft:
-    needs: build
+    needs: [ci, security, build]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     timeout-minutes: 15

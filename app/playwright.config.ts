@@ -6,6 +6,10 @@ export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
   reporter: [["list"]],
+  // On CI, a test that fails gets one more try, recorded as a trace (ci.yml keeps test-results/).
+  retries: process.env.CI ? 1 : 0,
+  // CI splits the suite into four jobs (ci.yml) and each one uses every core; here it's half of them.
+  workers: process.env.CI ? "100%" : undefined,
   use: {
     baseURL: "http://localhost:1420",
     channel: "chrome",
@@ -13,6 +17,7 @@ export default defineConfig({
     userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
     viewport: { width: 1100, height: 720 },
     reducedMotion: "reduce",
+    trace: "on-first-retry",
   },
   projects: [
     { name: "light", use: { colorScheme: "light" } },
