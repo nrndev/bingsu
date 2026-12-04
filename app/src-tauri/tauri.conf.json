@@ -53,6 +53,9 @@
     ],
     "category": "Productivity",
     "copyright": "GPL-3.0-or-later",
+    "license": "GPL-3.0-or-later",
+    "shortDescription": "Voice typing, notes and meetings that stay on your computer",
+    "longDescription": "Hold a key, talk, and Bingsu types what you said into any app. It also writes down your notes and both sides of your calls, and answers questions about them with sources. Speech is turned into text on your computer, with no account and no telemetry.",
     "macOS": {
       "minimumSystemVersion": "13.0"
     },

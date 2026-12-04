@@ -4,7 +4,8 @@
 #   - browser (4 shards): every browser test, a quarter each. They include the DAST check
 #     e2e/security.spec.ts, which fills every page with hostile text (script tags, event handlers,
 #     javascript: links, RTL overrides) and checks that none of it runs.
-#   - rust: clippy with warnings as errors, and the tests, as separate jobs on Mac, Windows and Linux.
+#   - rust: clippy with warnings as errors, and the tests, as separate jobs on Mac, Windows and Linux,
+#     and the tests on Linux ARM64 too.
 #     The tests include the DAST checks on the AI-app socket (mcp.rs socket_survives_hostile_input)
 #     and the commands (security_tests).
 name: ci
@@ -44,6 +45,10 @@ jobs:
         run: npm run build
       - name: Unit tests
         run: npm test
+      - name: The Linux install scripts (shellcheck)
+        run: |
+          shellcheck -s sh packaging/linux/install.sh packaging/linux/check.sh
+          shellcheck packaging/arch/build.sh scripts/*.sh
 
   browser:
     name: browser (${{ matrix.shard }}/4)
@@ -84,8 +89,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: [mac, windows, linux]
+        name: [mac, windows, linux, linux-arm]
         check: [clippy, test]
+        exclude:
+          - name: linux-arm # same code as linux: tests only
+            check: clippy
         include:
           - name: mac
             os: macos-15
@@ -93,6 +101,8 @@ jobs:
             os: windows-latest
           - name: linux
             os: ubuntu-22.04
+          - name: linux-arm
+            os: ubuntu-22.04-arm
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     env:
@@ -117,7 +127,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: app/src-tauri
-          key: ${{ matrix.check }}
+          key: ${{ matrix.check }}-${{ matrix.name }}
           cache-on-failure: true # a failing run still warms the cache for the fix
       - name: Linux packages (Tauri, sound, typing)
         if: runner.os == 'Linux'

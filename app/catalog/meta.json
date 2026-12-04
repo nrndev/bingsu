@@ -1200,6 +1200,23 @@
    "sha256": "0d585f8a78ffdfdc4f6303a089aaa1379c15323b33483b6548c85c774a376a9d"
   },
   {
+   "id": "llama-server-linux-arm64",
+   "role": "engine",
+   "name": "llama.cpp server (b12503)",
+   "family": "llama",
+   "languages": [
+    "*"
+   ],
+   "description": "Runs the notes model on this computer. A separate process, so it can't take a recording down with it.",
+   "license": "MIT",
+   "speed": "Fast",
+   "curated": true,
+   "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12503/llama-b12503-bin-ubuntu-arm64.tar.gz",
+   "archive_dir": "llama-b12503",
+   "bytes": 19377874,
+   "sha256": "e2b566c5368e2e781b73e5c6222f9512c9e6bc563cf4863a42b675356fb6df6a"
+  },
+  {
    "id": "gemma-4-e2b",
    "role": "llm",
    "name": "Gemma 4 E2B",

@@ -146,6 +146,15 @@ mod tests {
     }
 
     #[test]
+    fn every_build_has_its_notes_engine() {
+        assert!(find(crate::llm::ENGINE_ID).is_some(), "this build's engine");
+        let all: Catalog = serde_json::from_str(include_str!("../catalog.json")).unwrap();
+        for id in ["llama-server-macos-arm64", "llama-server-windows-x64", "llama-server-linux-x64", "llama-server-linux-arm64"] {
+            assert!(all.models.iter().any(|m| m.id == id && m.role == Role::Engine), "{id}");
+        }
+    }
+
+    #[test]
     fn hindi_gets_models_that_hear_and_speak_hindi() {
         let p = picks_for("hi");
         assert!(find(&p.recommended).unwrap().languages.contains(&"hi".to_string()));

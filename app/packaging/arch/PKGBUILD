@@ -1,0 +1,17 @@
+# Bingsu for Arch Linux: the x86_64 .deb's files, repackaged. The release workflow builds it with
+# build.sh in an archlinux container and attaches it to the release; it isn't on the AUR.
+pkgname=bingsu
+pkgver=${BINGSU_VERSION:?set BINGSU_VERSION}
+pkgrel=1
+pkgdesc="Voice typing, notes and meetings that stay on your computer"
+arch=('x86_64')
+url="https://github.com/nrndev/bingsu"
+license=('GPL-3.0-or-later')
+depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'libpulse' 'alsa-lib')
+options=('!strip' '!debug')
+source=("Bingsu-linux-amd64.deb")
+sha256sums=('SKIP') # the .deb is this release's own build, checked by SHA256SUMS.txt
+
+package() {
+  bsdtar -xf data.tar.* -C "$pkgdir"
+}

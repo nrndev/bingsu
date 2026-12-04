@@ -6,7 +6,7 @@
 # Network: semgrep downloads its rules from semgrep.dev (metrics off); osv-scanner asks osv.dev.
 # Needs semgrep, osv-scanner and gitleaks on PATH (docs/SECURITY.md says how to get them).
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 failed=()
 
 echo "== semgrep"

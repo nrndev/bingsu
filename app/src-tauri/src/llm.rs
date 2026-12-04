@@ -11,11 +11,13 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, mpsc};
 use std::time::{Duration, Instant};
 
-/// llama.cpp's server for this OS, as named in the catalog.
+/// llama.cpp's server for this OS and chip, as named in the catalog.
 pub const ENGINE_ID: &str = if cfg!(target_os = "macos") {
     "llama-server-macos-arm64"
 } else if cfg!(windows) {
     "llama-server-windows-x64"
+} else if cfg!(target_arch = "aarch64") {
+    "llama-server-linux-arm64"
 } else {
     "llama-server-linux-x64"
 };
