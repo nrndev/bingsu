@@ -60,8 +60,7 @@ fn try_main() -> Result<(), DynError> {
     let (lib_dir, archive_stem) = resolve_lib_dir(link_mode, &target_os, &target_arch)?;
 
     println!("cargo:rustc-link-search=native={}", lib_dir.display());
-    // Bingsu: run again if the downloaded libraries go (a CI cache keeps target/ but not this folder),
-    // instead of trusting the last run and failing to link.
+    // Bingsu: run again if the downloaded libraries change or go, instead of trusting the last run.
     println!("cargo:rerun-if-changed={}", lib_dir.display());
 
     if link_mode == LinkMode::Shared && matches!(target_os.as_str(), "linux" | "macos" | "ios" | "android") {
@@ -167,7 +166,12 @@ fn download_prebuilt_libs(
     let lib_dir_name = if is_ios_sim { "lib-sim" } else { "lib" };
     let lib_dir = extracted_dir.join(lib_dir_name);
 
-    if lib_dir.is_dir() {
+    // Bingsu: look for the library itself, not just its folder. GitHub's rust-cache deletes every
+    // file in target/ that isn't Cargo's but keeps the folders, which left an empty lib/ behind.
+    let has_c_api = fs::read_dir(&lib_dir)
+        .map(|d| d.flatten().any(|e| e.file_name().to_string_lossy().contains("sherpa-onnx-c-api")))
+        .unwrap_or(false);
+    if has_c_api {
         return Ok((lib_dir, archive_stem.to_string()));
     }
 
