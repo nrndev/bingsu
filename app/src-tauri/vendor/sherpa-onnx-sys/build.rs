@@ -60,6 +60,9 @@ fn try_main() -> Result<(), DynError> {
     let (lib_dir, archive_stem) = resolve_lib_dir(link_mode, &target_os, &target_arch)?;
 
     println!("cargo:rustc-link-search=native={}", lib_dir.display());
+    // Bingsu: run again if the downloaded libraries go (a CI cache keeps target/ but not this folder),
+    // instead of trusting the last run and failing to link.
+    println!("cargo:rerun-if-changed={}", lib_dir.display());
 
     if link_mode == LinkMode::Shared && matches!(target_os.as_str(), "linux" | "macos" | "ios" | "android") {
         println!("cargo:rustc-link-arg=-Wl,-rpath,{}", lib_dir.display());

@@ -78,10 +78,10 @@ if [ "$format" = appimage ]; then
   icons=${XDG_DATA_HOME:-$HOME/.local/share}/icons
   mkdir -p "$bin" "$apps" "$icons"
   install -m 755 "$tmp/$file" "$bin/bingsu"
-  # The AppImage carries its own icon at its root.
-  if (cd "$tmp" && "$bin/bingsu" --appimage-extract bingsu.png >/dev/null 2>&1) && [ -f "$tmp/squashfs-root/bingsu.png" ]; then
-    cp -L "$tmp/squashfs-root/bingsu.png" "$icons/bingsu.png"
-  fi
+  # The AppImage's icons: the one at its root is only a link into usr/share/icons, so take the biggest there.
+  (cd "$tmp" && "$bin/bingsu" --appimage-extract 'usr/share/icons/*' >/dev/null 2>&1) || true
+  icon=$(find "$tmp/squashfs-root/usr/share/icons" -name '*.png' -exec ls -S {} + 2>/dev/null | head -n1) || true
+  [ -n "$icon" ] && cp "$icon" "$icons/bingsu.png"
   cat >"$apps/bingsu.desktop" <<EOF
 [Desktop Entry]
 Type=Application
