@@ -54,7 +54,7 @@ const Keys = ({ keys }: { keys: string[] }) => <>{keys.map((k) => <kbd key={k}>{
 
 /** What changed in this version: on the Help page, and once after an update (WhatsNew). */
 const NEW: [string, string][] = [
-  ["Bingsu 0.1.1", "A Linux release. On Mac and Windows, nothing changes."],
+  ["Bingsu 0.1.1", "Mostly for Linux. On Mac and Windows, Bingsu moves to a newer version of Tauri, the framework it's built on; nothing else changes."],
   ["One command for Linux", "The install command in the README picks the right package for your distro and chip. Run it again to update."],
   ["Fedora, openSUSE and Arch", "An .rpm and an Arch package join the AppImage and the .deb."],
   ["ARM64 Linux", "Bingsu runs on ARM64 Linux computers too, with the notes engine built for them."],

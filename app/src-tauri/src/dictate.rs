@@ -398,8 +398,7 @@ pub fn create_tray(app: &AppHandle) -> tauri::Result<TrayIcon> {
     let quit = MenuItem::with_id(app, "quit", "Quit Bingsu", true, Some("CmdOrCtrl+Q"))?;
     let menu = Menu::with_items(app, &[&status, &next, &PredefinedMenuItem::separator(app)?, &open, &settings, &PredefinedMenuItem::separator(app)?, &quit])?;
     let tray = TrayIconBuilder::with_id("main")
-        .icon(tray_image(tauri::include_image!("icons/tray-template.png")))
-        .icon_as_template(true)
+        .icon_templated(tray_image(tauri::include_image!("icons/tray-template.png")))
         .tooltip("Bingsu")
         .menu(&menu)
         .show_menu_on_left_click(true)
@@ -488,8 +487,7 @@ fn animate_tray(tray: TrayIcon) {
                 continue;
             }
             let frames: &[tauri::image::Image] = match mood { "listening" => &listening, "thinking" => &thinking, "giggle" => &giggle, _ => &idle };
-            let _ = tray.set_icon(Some(tray_image(frames[i % frames.len()].clone())));
-            let _ = tray.set_icon_as_template(true);
+            let _ = tray.set_icon_templated(Some(tray_image(frames[i % frames.len()].clone())));
             shown = (mood, i);
         }
     });

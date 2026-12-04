@@ -1,17 +1,9 @@
-# Vulnerabilities accepted after review (docs/SECURITY.md has the details). Anything else found in
-# src-tauri/Cargo.lock or package-lock.json fails `npm run security`. Reviewed again 2026-12-04, when
-# Bingsu started shipping on Windows and Linux: every reason below holds on all three.
-
-# glib 0.18 is Tauri's GTK stack on Linux. The unsound code is VariantStrIter, which neither Bingsu
-# nor Tauri, wry, tao, muda or gtk calls. Fixed in glib 0.20, which waits on Tauri moving to gtk 0.20.
-[[IgnoredVulns]]
-id = "GHSA-wrw7-89jp-8q8g"
-reason = "RUSTSEC-2024-0429: glib::VariantStrIter is never called (Linux GTK stack); upgrade with Tauri (SECURITY.md D3)"
+# Advisories accepted after review (docs/SECURITY.md has the details). Anything else found in
+# src-tauri/Cargo.lock or package-lock.json fails `npm run security`. Reviewed again 2026-12-04: no known
+# vulnerability is accepted any more (zip went with the vendored sherpa-onnx-sys, glib and
+# proc-macro-error with Tauri 2.13). What's left are "unmaintained" notices.
 
 # "Unmaintained" notices: no known vulnerability. Revisit when a maintained replacement is a drop-in.
-[[IgnoredVulns]]
-id = "RUSTSEC-2024-0370"
-reason = "proc-macro-error, unmaintained; a compile-time macro in the GTK stack (SECURITY.md D3)"
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0371"
 reason = "zbus_names, unmaintained; D-Bus on Linux for notifications, the keyring and Tauri plugins (SECURITY.md D3)"
