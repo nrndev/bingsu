@@ -6,7 +6,7 @@
 #   - dependency-review: on a pull request, fails if it adds a dependency with a known vulnerability.
 #   - workflows: zizmor and actionlint check these workflow files for unsafe patterns and mistakes.
 # The DAST checks run with the tests, in ci.yml. Accepted findings, each with its reason:
-# app/.semgrep-accepted and app/osv-scanner.toml.
+# app/.semgrep-accepted and app/src-tauri/osv-scanner.toml.
 name: security
 on:
   push:

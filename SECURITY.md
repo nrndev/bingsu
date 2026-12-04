@@ -2,7 +2,7 @@
 
 ## Reporting a problem
 
-Please don't open a public issue for a security problem. Use GitHub's private reporting instead: on this repository, open **Security → Report a vulnerability**. Only the maintainer sees it.
+Please don't open a public issue for a security problem. [Report it privately](https://github.com/nrndev/bingsu/security/advisories/new) instead, through GitHub's private vulnerability reporting (**Security → Report a vulnerability** on this repository). Only the maintainer sees it.
 
 Say what you found, how to reproduce it, and which version and OS you used. You'll get a reply within a week. Once a fix is released, you'll be credited in the release notes if you'd like to be.
 
