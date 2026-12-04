@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Bingsu turns your speech into text on this computer. Audio never leaves your device.</string>
+  <key>NSAudioCaptureUsageDescription</key>
+  <string>Bingsu records the sound of your calls so it can write down what others say. Audio never leaves your device.</string>
+  <key>NSCalendarsFullAccessUsageDescription</key>
+  <string>Bingsu reads your calendar to name your meetings and list who's in them. It never changes your calendar, and nothing leaves your Mac.</string>
+  <key>NSCalendarsUsageDescription</key>
+  <string>Bingsu reads your calendar to name your meetings and list who's in them. It never changes your calendar, and nothing leaves your Mac.</string>
+</dict>
+</plist>

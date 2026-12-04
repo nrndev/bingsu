@@ -1,0 +1,5 @@
+# actionlint 1.7.12 predates GitHub's `uses: $/...` self-repository syntax (July 2026), which zizmor asks for.
+paths:
+  .github/workflows/release.yml:
+    ignore:
+      - 'reusable workflow call "\$/\.github/workflows/'

@@ -1,0 +1,81 @@
+[package]
+name = "bingsu"
+version = "0.1.0"
+description = "Offline dictation and read-aloud notes"
+authors = ["Bingsu"]
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[lib]
+# The `_lib` suffix keeps the lib name distinct from the bin name (cargo#8519 on Windows).
+# rlib only: the template's staticlib and cdylib are for iOS and Android, and the staticlib alone
+# added ~700 MB to every build (Bingsu is a desktop app).
+name = "bingsu_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2.12", features = ["tray-icon", "image-png", "macos-private-api", "protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-log = "2"
+tauri-plugin-store = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+sherpa-onnx = "=1.13.8"
+rodio = "0.23"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls-webpki-roots", "rustls-tls-native-roots", "system-proxy"] }
+sha2 = "0.10"
+tar = "0.4"
+bzip2 = "0.5"
+fs4 = "0.13"
+tauri-plugin-opener = "2"
+sysinfo = { version = "0.37", default-features = false, features = ["system"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-single-instance = "2"
+enigo = "0.6.1"
+rusqlite = { version = "0.41", features = ["bundled"] }
+hound = "3"
+flate2 = "1"
+tauri-plugin-notification = "2"
+# Cross-platform helpers (v0.1.0 runs on Mac, Windows and Linux).
+dirs = "6"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+whoami = { version = "1", default-features = false }
+zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
+# The private calendar link (P8.2, P8.3): parsed and expanded here; the link itself lives in the keychain.
+icalendar = { version = "0.17", default-features = false, features = ["parser", "recurrence"] }
+chrono-tz = { version = "0.10", default-features = false }
+
+# Call detection (which apps hold the microphone) and Bingsu's own system-audio tap, both Core Audio on
+# macOS 14.2+. Already in the tree through cpal; named here for the features used.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-core-audio = { version = "0.3", default-features = false, features = ["std", "AudioHardware", "objc2", "objc2-foundation"] }
+objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFString", "CFDictionary", "CFArray"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSString", "NSValue", "NSUUID"] }
+
+# The calendar link's keychain: Credential Manager on Windows, the Secret Service on Linux (pure Rust).
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+keyring = "4"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+uds_windows = "1.2"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_System_Threading"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libpulse-binding = "2"
+libpulse-simple-binding = "2"
+x11rb = "0.13"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

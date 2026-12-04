@@ -1,0 +1,127 @@
+# Builds Bingsu for Mac, Windows and Linux, and drafts a GitHub release with the three downloads.
+# Runs on a v* tag, or by hand (Actions → release → Run workflow) to try a branch without releasing.
+# The tests (ci.yml), the security checks (security.yml) and the build run side by side; the draft
+# release is made only when all three pass. It never publishes: a person reads the draft and presses
+# Publish. The draft carries SHA256SUMS.txt, an SBOM of every dependency, and a signed build
+# provenance for each file, which anyone can check with `gh attestation verify <file> --repo nrndev/bingsu`.
+# No caches here: a release builds from a clean slate, so a poisoned cache can't reach a download.
+name: release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: $/.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  security:
+    uses: $/.github/workflows/security.yml
+    permissions:
+      contents: read
+      security-events: write
+
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            name: mac
+          - os: windows-latest
+            name: windows
+          - os: ubuntu-22.04
+            name: linux
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: app
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      - name: Linux packages (Tauri, sound, typing)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libssl-dev \
+            libasound2-dev libpulse-dev libxdo-dev patchelf
+      - run: npm ci
+      - name: Build
+        env:
+          CI: "true"
+        run: npm run tauri build
+      - name: Name the downloads as the website links them
+        env:
+          NAME: ${{ matrix.name }}
+        run: |
+          mkdir -p ../dist
+          B=src-tauri/target/release/bundle
+          case "$NAME" in
+            mac) cp "$B"/dmg/*.dmg ../dist/Bingsu-mac-arm64.dmg ;;
+            windows) cp "$B"/nsis/*-setup.exe ../dist/Bingsu-windows-x64-setup.exe ;;
+            linux) cp "$B"/appimage/*.AppImage ../dist/Bingsu-linux-x86_64.AppImage
+                   cp "$B"/deb/*.deb ../dist/Bingsu-linux-amd64.deb ;;
+          esac
+          ls -l ../dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bingsu-${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error
+
+  draft:
+    needs: [ci, security, build]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write # the draft release
+      id-token: write # signing the provenance
+      attestations: write # storing it
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          merge-multiple: true
+      - name: SBOM (every Rust crate and npm package, from the lockfiles)
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: app
+          format: spdx-json
+          output-file: dist/Bingsu-sbom.spdx.json
+          upload-artifact: false
+          upload-release-assets: false
+      - name: Checksums
+        run: cd dist && sha256sum -- * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Signed build provenance for each file
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*
+      - name: Draft the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "Bingsu ${TAG#v}" --generate-notes

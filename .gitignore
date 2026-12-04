@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+target/
+dist/
+*.partial
+spikes/*/out*.wav
+.claude/settings.local.json
+.impeccable/review/
+test-results/
+playwright-report/
+docs/ui-review/shots/

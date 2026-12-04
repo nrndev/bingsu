@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingsu · Offline meeting notes, voice notes and dictation</title>
+<meta name="description" content="Never miss what was said. Meeting notes, voice notes and dictation written on your computer, never in the cloud. Free for Mac, Windows and Linux.">
+<meta property="og:title" content="Bingsu · Offline meeting notes, voice notes and dictation">
+<meta property="og:description" content="Never miss what was said. Notes for every call and every thought, written on your computer. Mac, Windows and Linux.">
+<meta name="theme-color" content="#FFF7F9">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Fredoka; src: url(assets/fredoka-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root {
+  --ground: #FFF7F9; --soft: #FDEEF3; --card: #fff; --line: #F3DFE6;
+  --ink: #2E1F27; --ink2: #6E5862; --berry: #C92A62; --berry-d: #A81F50; --mint: #2E7D4F;
+  --display: Fredoka, ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; margin: 0; }
+p { margin: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid #F27AA2; outline-offset: 2px; }
+svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--berry); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 8px 18px -8px rgba(201,42,98,.6); transition: background .15s, transform .15s; }
+.btn:hover { background: var(--berry-d); }
+.btn:active { transform: translateY(1px); }
+.btn.ghost { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.ghost:hover { background: var(--soft); }
+.btn.sm { height: 36px; padding: 0 16px; font-size: 14px; }
+
+/* Nav: a floating pill */
+.nav { position: sticky; top: 12px; z-index: 10; width: min(1032px, calc(100% - 24px)); margin: 12px auto 0; display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 6px 6px 18px; border-radius: 999px; background: rgba(255,247,249,.75); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .2s; }
+.nav.stuck { box-shadow: inset 0 0 0 1px var(--line), 0 10px 30px -18px rgba(120,30,70,.4); }
+.brand img { display: block; height: 30px; }
+.links { display: flex; align-items: center; gap: 4px; }
+.links .tx { padding: 8px 12px; border-radius: 999px; font-size: 15px; color: var(--ink2); }
+.links .tx:hover { background: var(--soft); color: var(--ink); }
+.links .gh { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--ink2); }
+.links .gh:hover { background: var(--soft); color: var(--ink); }
+
+/* Hero: the words rise in, then the window (Yogurt's timings); strawberry-milk lava drifts behind it */
+.hero { position: relative; overflow-x: clip; padding-bottom: 40px; text-align: center; }
+.hero .copy { position: relative; z-index: 2; padding-top: 40px; }
+.hero h1 { font-size: clamp(42px, 6vw, 70px); line-height: 1.02; }
+.hero h1 span { display: block; }
+.hero h1 span + span { color: var(--berry); }
+.lede { max-width: 31em; text-wrap: balance; margin: 16px auto 0; font-size: clamp(17px, 2vw, 20px); color: var(--ink2); }
+.ctas { position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+.fine { text-wrap: balance; margin-top: 14px; font-size: 13px; color: var(--ink2); }
+.fine a, details a { color: var(--ink); text-decoration: underline; text-decoration-color: #E5B8C8; text-underline-offset: 3px; }
+.fine a:hover, details a:hover { text-decoration-color: var(--berry); }
+/* Phones: the download button opens a list of all three */
+.pick { position: absolute; z-index: 6; top: 56px; left: 50%; width: min(330px, calc(100vw - 32px)); transform: translateX(-50%); padding: 8px; border-radius: 20px; background: #fff; text-align: left;
+  box-shadow: inset 0 0 0 1px var(--line), 0 24px 50px -24px rgba(120,30,70,.5); }
+.pick p { padding: 8px 12px 6px; font-size: 13px; color: var(--ink2); }
+.pick a { display: grid; padding: 10px 12px; border-radius: 12px; }
+.pick a:hover { background: var(--soft); }
+.pick a b { font-weight: 600; }
+.pick a span { font-size: 13px; color: var(--ink2); }
+.rise { animation: rise .18s cubic-bezier(.23,1,.32,1) backwards; animation-delay: var(--d, 0s); }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+.lift { animation: lift .24s cubic-bezier(.23,1,.32,1) .27s backwards; }
+@keyframes lift { from { opacity: 0; transform: translateY(16px) scale(.988); } }
+/* The lava: a still CSS picture first (also what Reduce Motion and machines without WebGL keep), then the canvas fades in over it */
+.lava { position: absolute; z-index: 0; left: 0; right: 0; top: 300px; bottom: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 80%, transparent); }
+.lava .poster { position: absolute; inset: 0; background:
+  radial-gradient(26% 32% at 8% 42%, rgba(244,168,194,.85), rgba(251,219,230,.7) 55%, rgba(251,219,230,0) 72%),
+  radial-gradient(24% 30% at 93% 26%, rgba(251,219,230,.9), rgba(251,219,230,0) 70%),
+  radial-gradient(30% 32% at 90% 72%, rgba(244,168,194,.8), rgba(251,219,230,0) 72%),
+  radial-gradient(24% 26% at 12% 84%, rgba(251,219,230,.85), rgba(251,219,230,0) 70%); }
+.lava canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
+.lava.on canvas { opacity: 1; }
+.lava.on .poster { opacity: 0; transition: opacity 1.2s ease; }
+
+/* The app window: a real screenshot of a meeting being recorded, with the parts that move drawn on top.
+   1em inside .app is 1px of the real 1100×720 window, so the drawing lines up with the screenshot at any width. */
+.stage { position: relative; z-index: 1; margin-top: 44px; }
+.mascot-svg { position: absolute; right: 9%; top: -96px; width: 150px; height: 150px; }
+#look { transition: transform .25s ease-out; }
+.face { display: none; }
+.m-idle .f-idle, .m-listening .f-listening, .m-thinking .f-thinking, .m-happy .f-happy { display: inline; }
+.cq { position: relative; z-index: 1; container-type: inline-size; }
+.app { position: relative; font-size: calc(100cqw / 1100); aspect-ratio: 1100 / 720; border-radius: 12em; overflow: hidden; background: #F4F4F6;
+  color: #1D1D1F; text-align: left; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.09), 0 60px 120px -50px rgba(120,30,70,.55), 0 24px 48px -30px rgba(0,0,0,.25); }
+.app > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.app svg.i { width: 16em; height: 16em; }
+.app b { font-weight: inherit; }
+/* Title bar: Record meeting, or the timer, Pause and Finish */
+.app .tb { position: absolute; right: 56em; top: 9em; width: 290em; height: 34em; display: flex; align-items: center; justify-content: flex-end; gap: 8em; background: #F4F4F6; white-space: nowrap; }
+.app .moon { display: grid; place-items: center; width: 28em; height: 28em; color: #636366; }
+.app .cluster { display: flex; height: 30em; border-radius: 8em; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.043), 0 1px 2px rgba(0,0,0,.04); }
+.app .cluster > span { display: flex; align-items: center; gap: 7em; padding: 0 11em; }
+.app .cluster b { font-size: 13em; }
+.app .go, .app .fin { background: #C92A62; color: #fff; }
+.app .go b, .app .fin b { font-weight: 600; }
+.app .live { width: 74.2em; }
+.app .live b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.app .pause { width: 82.6em; }
+.app .fin { width: 83.5em; }
+.app .lamp { width: 8em; height: 8em; border-radius: 50%; background: #E5484D; animation: lamp 1.2s ease-in-out infinite; }
+.app .live, .app .pause, .app .fin, .is-rec .go { display: none !important; }
+.is-rec .live, .is-rec .pause, .is-rec .fin { display: flex !important; }
+.app .pressed { filter: brightness(.88); }
+@keyframes lamp { 50% { opacity: .35; } }
+/* Tabs */
+.app .tabrow { position: absolute; left: 240em; top: 196em; width: 840em; height: 46em; padding: 7.2em 0 0 24em; background: #F4F4F6; }
+.app .tabs { display: inline-flex; gap: 2em; padding: 2em; border-radius: 8em; background: #EFEFF1; }
+.app .tab { display: flex; align-items: center; gap: 6em; height: 28em; padding: 0 12em; border-radius: 6em; color: #636366; }
+.app .tab b { font-size: 13em; font-weight: 500; }
+.app .tab.on { background: #fff; color: #1D1D1F; box-shadow: 0 0 0 1px rgba(0,0,0,.043), 0 1px 2px rgba(0,0,0,.04); }
+.app .tab.sum { display: none; }
+.app.done .tab.sum { display: flex; }
+/* The transcript, then the summary */
+.app .body { position: absolute; left: 240em; top: 242em; width: 840em; height: 434em; overflow: hidden; background: #F4F4F6; }
+.app .lines { width: 788em; margin: 15.2em 0 0 24em; padding: 6em 16em; border-radius: 14em; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.043), 0 1px 2px rgba(0,0,0,.04); }
+.app .lines:empty, .app .on-sum .lines { display: none; }
+.app .utt { display: grid; gap: 4em; padding: 12em 0; animation: utt .45s cubic-bezier(.3,.7,.2,1) backwards; animation-delay: var(--d, 0s); }
+.app .utt + .utt { border-top: 1px solid #F4F4F6; }
+.app .who b { font-size: 12em; font-weight: 600; }
+.app .who time { margin-left: 6em; color: #636366; }
+.app .who time b { font-weight: 500; }
+.app .say b { font-size: 15em; line-height: 1.5; color: #424245; }
+@keyframes utt { from { opacity: 0; transform: translateY(6em); } }
+.app .summary { display: none; width: 788em; margin: 15.2em 0 0 24em; }
+.app .on-sum .summary { display: block; }
+.app .writing { display: flex; align-items: center; gap: 12em; }
+.app .writing img { width: 40em; height: 40em; }
+.app .writing b { font-size: 13em; color: #636366; }
+.app .sum-out, .app .written .writing { display: none; }
+.app .written .sum-out { display: block; }
+.app .h { margin: 14em 0 6em; }
+.app .h:first-child { margin-top: 0; }
+.app .h b { font-size: 15em; font-weight: 600; }
+.app .li { display: flex; gap: 9em; margin: 0 0 6em 6em; }
+.app .written .li { animation: utt .4s ease-out backwards; animation-delay: var(--d); }
+.app .li i { flex: none; width: 5em; height: 5em; margin-top: 9em; border-radius: 50%; background: #424245; }
+.app .li b { font-size: 15em; line-height: 1.55; color: #424245; }
+.app .ptr { position: absolute; z-index: 5; left: 0; top: 0; width: 20em; height: 26em; opacity: 0; pointer-events: none; filter: drop-shadow(0 2em 3em rgba(0,0,0,.3));
+  transition: transform .9s cubic-bezier(.4,.1,.2,1), opacity .3s; }
+.app .ptr.on { opacity: 1; }
+
+.wave { display: flex; align-items: center; gap: 3px; height: 22px; margin-left: auto; }
+.wave i { width: 3px; height: 100%; border-radius: 2px; background: var(--berry); opacity: 0; transform: scaleY(.18); transition: opacity .2s, transform .3s; }
+.caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -.15em; background: var(--berry); animation: blink 1s steps(1) infinite; }
+@keyframes bar { from { transform: scaleY(.18); } to { transform: scaleY(1); } }
+@keyframes pulse { 50% { box-shadow: 0 0 0 5px rgba(201,42,98,.15); } }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Sections */
+.block { padding-top: 128px; }
+.block h2 { font-size: clamp(32px, 4.4vw, 46px); line-height: 1.1; }
+.block .sub { margin-top: 12px; font-size: 18px; color: var(--ink2); }
+
+/* How it works */
+.tour { display: grid; grid-template-columns: 1fr 1.3fr; gap: 12px; margin-top: 40px; padding: 12px; border-radius: 30px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.steps li { border-radius: 20px; transition: background .2s; }
+.steps li.on { background: var(--soft); }
+.steps button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px; border: 0; border-radius: 20px; background: none; color: inherit; font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer; }
+.num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: #fff; color: var(--ink2); font: 600 13px var(--display); box-shadow: inset 0 0 0 1px var(--line); flex: none; }
+.on .num { background: var(--berry); color: #fff; box-shadow: none; }
+.steps p { display: none; padding: 0 20px 20px 64px; color: var(--ink2); }
+.steps .on p { display: block; }
+.vis { position: relative; min-height: 360px; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #FFF4F7, #FBE1EA); }
+.v { position: absolute; inset: 0; display: grid; place-items: center; padding: 28px; opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .35s; }
+.v.on { opacity: 1; transform: none; }
+.v > div { width: 100%; max-width: 380px; display: grid; gap: 12px; }
+.card-s { padding: 16px 18px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 18px 30px -24px rgba(120,30,70,.5); font-size: 15px; }
+.card-s small { display: block; margin-bottom: 4px; font-size: 12px; color: var(--ink2); }
+.chip .wave { height: 12px; margin-left: 2px; gap: 2px; }
+.chip .wave i { width: 2px; opacity: 1; animation: bar .5s ease-in-out infinite alternate; animation-delay: var(--d); }
+.voices { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.voices small { width: 100%; font-size: 12px; color: var(--ink2); }
+.vo { padding: 6px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; }
+.vo.on { background: var(--berry); color: #fff; box-shadow: none; }
+.chip { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 11px; border-radius: 999px; background: var(--soft); color: var(--berry); font-size: 13px; font-weight: 600; }
+.win { padding: 0; overflow: hidden; }
+.win-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--ink2); }
+.win-bar i { width: 10px; height: 10px; border-radius: 50%; background: #F1D9E2; }
+.win-bar span { margin-left: 8px; }
+.win-row { padding: 8px 18px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.win-row b { display: inline-block; width: 64px; font-weight: 500; color: var(--ink2); }
+.win-body { padding: 14px 18px 20px; }
+.pill { justify-self: center; display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; background: #2E1F27; color: #fff; font-size: 13px; box-shadow: 0 14px 30px -14px rgba(46,31,39,.7); }
+.pill img { width: 28px; height: 28px; }
+.pill .wave { margin: 0; height: 16px; }
+.pill .wave i { background: #F7A1BE; opacity: 1; animation: bar .5s ease-in-out infinite alternate; animation-delay: var(--d); }
+.bub { justify-self: start; max-width: 85%; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 15px; }
+.bub.them { justify-self: end; border-radius: 16px 16px 4px 16px; background: #FDEEF3; box-shadow: none; }
+.bub small { display: block; font-size: 11px; font-weight: 600; color: var(--berry); }
+.card-s.src { background: var(--soft); box-shadow: none; }
+.card-s small .cite { margin: 0 6px 0 0; vertical-align: 0; }
+.cite { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 4px; border-radius: 6px; background: var(--soft); color: var(--berry); font-size: 11px; font-weight: 700; vertical-align: 2px; }
+
+/* Four cards */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+.card { display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 26px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.card .label { font-size: 13px; font-weight: 600; color: var(--berry); }
+.card h3 { font-size: 24px; line-height: 1.2; }
+.card p { color: var(--ink2); max-width: 30em; }
+.art { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 120px; margin-top: auto; padding-top: 18px; }
+.art .tag { padding: 7px 13px; border-radius: 999px; background: var(--soft); font-size: 14px; font-weight: 500; }
+.art .tag.more { background: none; color: var(--ink2); }
+.lock { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 26px; background: linear-gradient(180deg, #E2457A, #9C1A48); color: #fff; box-shadow: 0 16px 30px -16px rgba(156,26,72,.8); }
+.lock svg.i { width: 38px; height: 38px; stroke-width: 2.2; }
+.art .off { display: grid; gap: 4px; margin-left: 8px; font-size: 14px; color: var(--ink2); }
+.art .off b { color: var(--ink); }
+.bars { display: grid; gap: 8px; width: 100%; }
+.bars div { display: grid; grid-template-columns: 112px 1fr auto; align-items: center; gap: 10px; font-size: 13px; color: var(--ink2); }
+.bars span { height: 10px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+.bars span::after { content: ""; display: block; height: 100%; width: var(--w); border-radius: inherit; background: #F4A9C2; }
+.bars .best { color: var(--ink); font-weight: 600; }
+.bars .best span::after { background: var(--berry); }
+.bars em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--berry); }
+
+/* FAQ */
+.faq { margin-top: 32px; padding: 8px 0; border-radius: 26px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+details { padding: 0 26px; }
+details + details { border-top: 1px solid var(--line); }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; font-weight: 600; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 22px; font-weight: 400; line-height: 1; color: var(--ink2); transition: transform .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { padding: 0 0 22px; color: var(--ink2); max-width: 46em; }
+details p:has(+ p) { padding-bottom: 10px; }
+
+/* Footer: the giant word */
+footer { margin-top: 150px; overflow: hidden; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding-bottom: 26px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink2); }
+.foot nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.foot nav a:hover { color: var(--ink); }
+.giant { display: block; width: calc(100% - 4vw); height: auto; margin: 3vw auto -6.2%; }
+.wm-letters { fill: var(--berry); }
+.wm-berry { transform-box: fill-box; transform-origin: 50% 100%; }
+.seen .wm-berry { animation: bob 1s cubic-bezier(.34, 1.56, .64, 1) .25s; }
+@keyframes bob { 35% { transform: translateY(-22%) rotate(-10deg); } 70% { transform: translateY(4%) rotate(4deg); } }
+
+/* The mascot's moods (shared with the logo kit's animated SVGs) */
+.mascot { overflow: visible; }
+.mascot .m-eyes, .mascot .m-brows, .mascot .m-berry, .mascot .m-bubble, .mascot .m-snot, .mascot .m-drop,
+.mascot .m-burst > g, .mascot .m-sparkles > g, .mascot .m-notes > g, .mascot .m-zz > g, .mascot .m-dots > circle { transform-box: fill-box; transform-origin: center; }
+@keyframes m-blink { 0%, 90%, 100% { transform: none; } 92% { transform: scaleY(.1); } 94% { transform: none; } 96.5% { transform: scaleY(.1); } 98% { transform: none; } }
+@keyframes m-breathe { 50% { transform: translateY(1%) scale(1.01, .99); } }
+@keyframes m-sway { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@keyframes m-twinkle { 0%, 55%, 100% { opacity: 0; transform: scale(.3); } 72% { opacity: 1; transform: scale(1) rotate(25deg); } }
+@keyframes m-bob { 50% { transform: translateY(-1.5%) scale(1.02); } }
+@keyframes m-note { 0% { opacity: 0; transform: translateY(10px) rotate(-12deg); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-24px) rotate(12deg); } }
+@keyframes m-dot { 0%, 100% { opacity: .3; transform: none; } 50% { opacity: 1; transform: translateY(-2px); } }
+@keyframes m-drift { 50% { transform: translate(2px, -3px); } }
+@keyframes m-glance { 0%, 35% { transform: none; } 45%, 80% { transform: translateX(-5px); } 90%, 100% { transform: none; } }
+@keyframes m-browup { 0%, 40%, 60%, 100% { transform: none; } 48%, 52% { transform: translateY(-3px); } }
+@keyframes m-hop { 0%, 60%, 100% { transform: none; } 20% { transform: translateY(-4%) scale(.98, 1.03); } 35% { transform: scale(1.03, .97); } }
+@keyframes m-burst { 0% { opacity: 0; transform: translateY(8px) scale(.4); } 25% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: translateY(-18px) scale(1.1) rotate(18deg); } }
+@keyframes m-snot { 0%, 100% { transform: scale(.55); } 50% { transform: scale(1.12); } }
+@keyframes m-zz { 0% { opacity: 0; transform: translate(-4px, 6px) scale(.7); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -12px) scale(1.1); } }
+@keyframes m-tremble { 0%, 70%, 100% { transform: none; } 74% { transform: translateX(-1%); } 78% { transform: translateX(1%); } 82% { transform: translateX(-.6%); } 86% { transform: none; } }
+@keyframes m-drip { 0% { opacity: 0; transform: translateY(-6px) scale(.6); } 20% { opacity: 1; transform: none; } 80% { opacity: 1; transform: translateY(10px); } 100% { opacity: 0; transform: translateY(14px); } }
+@keyframes m-twitch { 0%, 60%, 100% { transform: none; } 66% { transform: translateY(-2px); } 72% { transform: none; } }
+@keyframes m-giggle { 0% { transform: none; } 12% { transform: translateY(-6%) rotate(-8deg) scale(1.05, .96); } 28% { transform: rotate(7deg) scale(.97, 1.04); }
+  44% { transform: translateY(-3%) rotate(-6deg); } 60% { transform: rotate(4deg); } 76% { transform: rotate(-2deg); } 100% { transform: none; } }
+.m-idle { animation: m-breathe 4s ease-in-out infinite; transform-origin: 50% 90%; }
+.m-idle .m-eyes { animation: m-blink 5.2s infinite; }
+.m-idle .m-berry { animation: m-sway 4s ease-in-out infinite; transform-origin: 50% 100%; }
+.m-idle .m-sparkles > g { animation: m-twinkle 3.6s ease-in-out infinite; }
+.m-idle .m-sparkles > g:nth-child(2) { animation-delay: 1.2s; } .m-idle .m-sparkles > g:nth-child(3) { animation-delay: 2.4s; }
+.m-listening { animation: m-bob 1s ease-in-out infinite; transform-origin: 50% 90%; }
+.m-listening .m-eyes { animation: m-blink 7s infinite; }
+.m-listening .m-notes > g { animation: m-note 2.4s ease-out infinite; } .m-listening .m-notes > g:nth-child(2) { animation-delay: 1.2s; }
+.m-thinking .m-dots > circle { animation: m-dot 1.2s infinite; }
+.m-thinking .m-dots > circle:nth-child(2) { animation-delay: .2s; } .m-thinking .m-dots > circle:nth-child(3) { animation-delay: .4s; }
+.m-thinking .m-bubble { animation: m-drift 3s ease-in-out infinite; }
+.m-thinking .m-eyes { animation: m-glance 4s ease-in-out infinite; }
+.m-thinking .m-brows { animation: m-browup 4s ease-in-out infinite; }
+.m-happy { animation: m-hop 1.6s cubic-bezier(.34, 1.56, .64, 1) infinite; transform-origin: 50% 90%; }
+.m-happy .m-burst > g, .m-giggle .m-burst > g { animation: m-burst 1.6s ease-out infinite; }
+.m-happy .m-burst > g:nth-child(2), .m-giggle .m-burst > g:nth-child(2) { animation-delay: .15s; }
+.m-happy .m-burst > g:nth-child(3), .m-giggle .m-burst > g:nth-child(3) { animation-delay: .3s; }
+.m-happy .m-burst > g:nth-child(4), .m-giggle .m-burst > g:nth-child(4) { animation-delay: .45s; }
+.m-happy .m-burst > g:nth-child(5), .m-giggle .m-burst > g:nth-child(5) { animation-delay: .6s; }
+.m-giggle .m-burst > g:nth-child(6) { animation-delay: .2s; } .m-giggle .m-burst > g:nth-child(7) { animation-delay: .5s; }
+.m-sleepy { animation: m-breathe 3.6s ease-in-out infinite; transform-origin: 50% 90%; }
+.m-sleepy .m-snot { animation: m-snot 3.6s ease-in-out infinite; }
+.m-sleepy .m-zz > g { animation: m-zz 3s ease-out infinite; } .m-sleepy .m-zz > g:nth-child(2) { animation-delay: .6s; } .m-sleepy .m-zz > g:nth-child(3) { animation-delay: 1.2s; }
+.m-worried { animation: m-tremble 2.6s ease-in-out infinite; }
+.m-worried .m-drop { animation: m-drip 2.6s ease-in infinite; }
+.m-worried .m-brows { animation: m-twitch 2.6s ease-in-out infinite; }
+.mascot.giggle { animation: m-giggle .95s cubic-bezier(.34, 1.56, .64, 1) both; transform-origin: 50% 88%; }
+.m-giggle .m-burst > g { animation-duration: 1s; animation-iteration-count: 1; animation-fill-mode: both; }
+@media (prefers-reduced-motion: reduce) { .mascot, .mascot * { animation: none !important; } }
+
+@media (max-width: 760px) {
+  .links .tx { display: none; }
+  .hero .copy { padding-top: 32px; }
+  .stage { margin-top: 48px; }
+  .lava { top: 380px; }
+  .mascot-svg { right: 8%; top: -54px; width: 84px; height: 84px; }
+  .tour, .cards { grid-template-columns: 1fr; }
+  .vis { min-height: 330px; }
+  .block { padding-top: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+  <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="ic-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="ic-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol>
+  <symbol id="ic-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/></symbol>
+  <symbol id="ic-pen" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a2 2 0 1 1 3 3L12 15l-4 1 1-4Z"/></symbol>
+  <symbol id="ic-spark" viewBox="0 0 24 24"><path d="M9.9 2.6 8.5 7.2a2 2 0 0 1-1.3 1.3L2.6 9.9l4.6 1.4a2 2 0 0 1 1.3 1.3l1.4 4.6 1.4-4.6a2 2 0 0 1 1.3-1.3l4.6-1.4-4.6-1.4a2 2 0 0 1-1.3-1.3Z"/><path d="M20 3v4"/><path d="M22 5h-4"/></symbol>
+</svg>
+
+<header class="nav rise" id="nav">
+  <a class="brand" href="#top" aria-label="Bingsu, back to top"><img src="assets/wordmark.svg" alt="bingsu"></a>
+  <nav class="links" aria-label="Main">
+    <a class="tx" href="#how">How it works</a>
+    <a class="tx" href="#faq">FAQ</a>
+    <a class="gh" href="https://github.com/nrndev/bingsu" aria-label="Bingsu on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    <a class="btn sm" data-dl href="https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-mac-arm64.dmg">Download</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="lava" id="lava" aria-hidden="true"><div class="poster"></div><canvas></canvas></div>
+    <div class="copy wrap">
+    <h1><span class="rise" style="--d:.04s">Never miss</span> <span class="rise" style="--d:.08s">what was said.</span></h1>
+    <p class="lede rise" style="--d:.12s">Notes for every call and every thought, written on your computer, never in the cloud. Mac, Windows and Linux.</p>
+    <div class="ctas rise" style="--d:.16s">
+      <a class="btn" data-dl data-main href="https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-mac-arm64.dmg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span data-label>Download for Mac</span></a>
+      <button class="btn ghost" id="replay" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="currentColor"/></svg>Watch it again</button>
+      <div class="pick" id="pick" hidden>
+        <p>Bingsu runs on computers. Pick yours, or come back on it:</p>
+        <a href="https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-mac-arm64.dmg"><b>Mac</b><span>macOS 13 or later · Apple Silicon</span></a>
+        <a href="https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-windows-x64-setup.exe"><b>Windows</b><span>Windows 10 or 11 · 64-bit</span></a>
+        <a href="https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-x86_64.AppImage"><b>Linux</b><span>Ubuntu 22.04 or similar · 64-bit</span></a>
+      </div>
+    </div>
+    <p class="fine rise" style="--d:.2s"><span data-req>Free and open source · macOS 13 or later · Apple Silicon</span><span data-also> · Also for <a data-alt href="https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-windows-x64-setup.exe">Windows</a> and <a data-alt href="https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-x86_64.AppImage">Linux</a></span></p>
+    </div>
+
+    <div class="stage wrap" id="stage">
+      <svg class="mascot-svg" viewBox="0 0 256 256" aria-hidden="true"><defs>
+<linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4F7"/><stop offset="1" stop-color="#F8D2DF"/></linearGradient>
+<linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2457A"/><stop offset=".55" stop-color="#C92A62"/><stop offset="1" stop-color="#9C1A48"/></linearGradient>
+<linearGradient id="inside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E1239"/><stop offset="1" stop-color="#A51E4F"/></linearGradient>
+<radialGradient id="ice" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#FBF4F6"/><stop offset="1" stop-color="#EBD9DF"/></radialGradient>
+<linearGradient id="syrup" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9AFC8"/><stop offset="1" stop-color="#E9649A"/></linearGradient>
+<radialGradient id="berry" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FF7393"/><stop offset=".6" stop-color="#E5305A"/><stop offset="1" stop-color="#B8173F"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#66C785"/><stop offset="1" stop-color="#2E8550"/></linearGradient>
+<radialGradient id="blush"><stop offset="0" stop-color="#F98FB2" stop-opacity=".9"/><stop offset="1" stop-color="#F98FB2" stop-opacity="0"/></radialGradient>
+<radialGradient id="shadow"><stop offset="0" stop-color="#9C1A48" stop-opacity=".32"/><stop offset="1" stop-color="#9C1A48" stop-opacity="0"/></radialGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".75"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+</defs><g class="mascot m-idle" id="mascot"><ellipse cx="128" cy="226" rx="82" ry="11" fill="url(#shadow)"/><ellipse cx="128.0" cy="162" rx="86.0" ry="11" fill="url(#inside)"/><defs><clipPath id="kidle4"><path d="M48 168C48 98 84 58 128 58C172 58 208 98 208 168Z"/></clipPath><linearGradient id="gkidle4" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="116"><stop offset="0" stop-color="#F9AFC8"/><stop offset="1" stop-color="#E9649A"/></linearGradient></defs><path d="M48 168C48 98 84 58 128 58C172 58 208 98 208 168Z" fill="url(#ice)"/><g clip-path="url(#kidle4)" fill="url(#gkidle4)"><rect x="0" y="0" width="256" height="100"/><circle cx="56" cy="100" r="10"/><circle cx="80" cy="100" r="13"/><circle cx="104" cy="100" r="11"/><circle cx="128" cy="100" r="14"/><circle cx="152" cy="100" r="11"/><circle cx="176" cy="100" r="13"/><circle cx="200" cy="100" r="10"/></g><path d="M80 90C90 76 104 68 118 66" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="6" stroke-linecap="round"/><g class="m-berry"><g transform="translate(128 38) scale(0.32) translate(-128 -135)"><path fill="url(#berry)" d="M56 132C56 108 88 98 128 98C168 98 200 108 200 132C200 174 164 216 128 228C92 216 56 174 56 132Z"/><ellipse cx="92" cy="128" rx="14" ry="22" transform="rotate(-28 92 128)" fill="url(#gloss)"/><path fill="url(#leaf)" d="M64 96C88 88 108 86 128 86C148 86 168 88 192 96C178 76 156 68 140 78C142 62 138 52 128 42C118 52 114 62 116 78C100 68 78 76 64 96Z" transform="translate(0 9)"/></g></g><g id="look"><g class="face f-idle"><g class="m-eyes"><circle cx="101" cy="132" r="13" fill="#3B2A33"/><circle cx="96.45" cy="127.06" r="4.68" fill="#FFFFFF"/><circle cx="104.9" cy="136.55" r="1.8200000000000003" fill="#FFFFFF" fill-opacity=".8"/><circle cx="106.46" cy="125.5" r="2.34" fill="#FFFFFF"/><circle cx="155" cy="132" r="13" fill="#3B2A33"/><circle cx="150.45" cy="127.06" r="4.68" fill="#FFFFFF"/><circle cx="158.9" cy="136.55" r="1.8200000000000003" fill="#FFFFFF" fill-opacity=".8"/><circle cx="160.46" cy="125.5" r="2.34" fill="#FFFFFF"/></g><path d="M117 144q5.5 7 11 0q5.5 7 11 0" fill="none" stroke="#3B2A33" stroke-opacity="1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="82" cy="145" rx="15" ry="9" fill="url(#blush)" opacity="1"/><ellipse cx="174" cy="145" rx="15" ry="9" fill="url(#blush)" opacity="1"/><g class="m-sparkles"><g><path fill="#F7A1BE" d="M58 70C59.44 76.56 59.44 76.56 66 78C59.44 79.44 59.44 79.44 58 86C56.56 79.44 56.56 79.44 50 78C56.56 76.56 56.56 76.56 58 70Z"/></g><g><path fill="#F7A1BE" d="M206 86C207.08 90.92 207.08 90.92 212 92C207.08 93.08 207.08 93.08 206 98C204.92 93.08 204.92 93.08 200 92C204.92 90.92 204.92 90.92 206 86Z"/></g><g><path fill="#F7A1BE" d="M200 39C200.9 43.1 200.9 43.1 205 44C200.9 44.9 200.9 44.9 200 49C199.1 44.9 199.1 44.9 195 44C199.1 43.1 199.1 43.1 200 39Z"/></g></g></g><g class="face f-listening"><g class="m-eyes"><circle cx="101" cy="129" r="15" fill="#3B2A33"/><circle cx="95.75" cy="123.3" r="5.3999999999999995" fill="#FFFFFF"/><circle cx="105.5" cy="134.25" r="2.1" fill="#FFFFFF" fill-opacity=".8"/><circle cx="107.3" cy="121.5" r="2.6999999999999997" fill="#FFFFFF"/><circle cx="155" cy="129" r="15" fill="#3B2A33"/><circle cx="149.75" cy="123.3" r="5.3999999999999995" fill="#FFFFFF"/><circle cx="159.5" cy="134.25" r="2.1" fill="#FFFFFF" fill-opacity=".8"/><circle cx="161.3" cy="121.5" r="2.6999999999999997" fill="#FFFFFF"/></g><ellipse cx="128" cy="149" rx="5" ry="6.5" fill="#3B2A33"/><ellipse cx="82" cy="145" rx="15" ry="9" fill="url(#blush)" opacity="1"/><ellipse cx="174" cy="145" rx="15" ry="9" fill="url(#blush)" opacity="1"/><g class="m-notes"><g><ellipse cx="46" cy="104" rx="5.2" ry="4" transform="rotate(-20 46 104)" fill="#C7A3B6"/><path d="M50.4 103V84Q57 86 59 93" fill="none" stroke="#C7A3B6" stroke-width="2.6" stroke-linecap="round"/></g><g><ellipse cx="206" cy="92" rx="5.2" ry="4" transform="rotate(-20 206 92)" fill="#C7A3B6"/><path d="M210.4 91V72Q217 74 219 81" fill="none" stroke="#C7A3B6" stroke-width="2.6" stroke-linecap="round"/></g></g></g><g class="face f-thinking"><g class="m-eyes"><circle cx="103" cy="129" r="13" fill="#3B2A33"/><circle cx="107" cy="123" r="4.8" fill="#FFFFFF"/><circle cx="99" cy="134" r="1.8" fill="#FFFFFF" fill-opacity=".8"/><circle cx="157" cy="129" r="13" fill="#3B2A33"/><circle cx="161" cy="123" r="4.8" fill="#FFFFFF"/><circle cx="153" cy="134" r="1.8" fill="#FFFFFF" fill-opacity=".8"/></g><g class="m-brows"><path d="M146 108Q157 99 167 107" fill="none" stroke="#3B2A33" stroke-opacity="1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M120 150L136 146" fill="none" stroke="#3B2A33" stroke-opacity="1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="82" cy="145" rx="15" ry="9" fill="url(#blush)" opacity="0.7"/><ellipse cx="174" cy="145" rx="15" ry="9" fill="url(#blush)" opacity="0.7"/><g class="m-bubble"><circle cx="166" cy="90" r="4" fill="#FFFFFF" stroke="#E2CDD5" stroke-width="2"/><circle cx="176" cy="80" r="6" fill="#FFFFFF" stroke="#E2CDD5" stroke-width="2"/><rect x="180" y="44" width="56" height="28" rx="14" fill="#FFFFFF" stroke="#E2CDD5" stroke-width="2.5"/><g class="m-dots"><circle cx="196" cy="58" r="4.2" fill="#B9A4B0"/><circle cx="208" cy="58" r="4.2" fill="#B9A4B0"/><circle cx="220" cy="58" r="4.2" fill="#B9A4B0"/></g></g></g><g class="face f-happy"><path d="M91 136Q101 122 111 136" fill="none" stroke="#3B2A33" stroke-opacity="1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M145 136Q155 122 165 136" fill="none" stroke="#3B2A33" stroke-opacity="1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 141Q128 160 141 141Z" fill="#3B2A33"/><ellipse cx="82" cy="145" rx="15" ry="9" fill="url(#blush)" opacity="1"/><ellipse cx="174" cy="145" rx="15" ry="9" fill="url(#blush)" opacity="1"/><g class="m-burst"><g><path fill="#F27AA2" transform="translate(42 100) scale(0.7)" d="M0 4C-6 -3 -12 0 -12 5C-12 10 -5 14 0 18C5 14 12 10 12 5C12 0 6 -3 0 4Z"/></g><g><path fill="#FFC542" d="M60 49C61.62 56.38 61.62 56.38 69 58C61.62 59.62 61.62 59.62 60 67C58.38 59.62 58.38 59.62 51 58C58.38 56.38 58.38 56.38 60 49Z"/></g><g><path fill="#F27AA2" transform="translate(214 94) scale(0.75)" d="M0 4C-6 -3 -12 0 -12 5C-12 10 -5 14 0 18C5 14 12 10 12 5C12 0 6 -3 0 4Z"/></g><g><path fill="#FFC542" d="M212 37C213.26 42.74 213.26 42.74 219 44C213.26 45.26 213.26 45.26 212 51C210.74 45.26 210.74 45.26 205 44C210.74 42.74 210.74 42.74 212 37Z"/></g><g><path fill="#F27AA2" transform="translate(230 66) scale(0.5)" d="M0 4C-6 -3 -12 0 -12 5C-12 10 -5 14 0 18C5 14 12 10 12 5C12 0 6 -3 0 4Z"/></g></g></g></g><path fill="url(#bowl)" d="M38 162C38 218 70.0 222 128.0 222C186.0 222 218 218 218 162A90.0 14 0 0 1 38 162Z"/><path d="M41 162A87.0 12 0 0 0 215 162" fill="none" stroke="#F27AA2" stroke-width="6" stroke-linecap="round"/><ellipse cx="76" cy="202" rx="9" ry="24" transform="rotate(-32 76 202)" fill="url(#gloss)"/></g></svg>
+      <div class="cq lift"><div class="app done" id="app">
+        <img src="assets/app/meeting.webp" alt="The Bingsu app recording a meeting called Design review" width="1100" height="720" fetchpriority="high">
+        <div aria-hidden="true">
+          <div class="tb"><span class="moon"><svg class="i"><use href="#ic-moon"/></svg></span><span class="cluster"><span class="go"><svg class="i"><use href="#ic-mic"/></svg><b>Record meeting</b></span><span class="live"><i class="lamp"></i><b id="clock">00:00</b></span><span class="pause"><svg class="i"><use href="#ic-pause"/></svg><b>Pause</b></span><span class="fin" id="fin"><svg class="i"><use href="#ic-square"/></svg><b>Finish</b></span></span></div>
+          <div class="tabrow"><span class="tabs"><span class="tab" id="t-tr"><svg class="i"><use href="#ic-chat"/></svg><b>Transcript</b></span><span class="tab"><svg class="i"><use href="#ic-pen"/></svg><b>My notes</b></span><span class="tab sum on" id="t-sum"><svg class="i"><use href="#ic-spark"/></svg><b>Summary</b></span></span></div>
+          <div class="body on-sum" id="body">
+            <div class="lines" id="lines"></div>
+            <div class="summary written" id="summary">
+              <div class="writing"><img src="assets/mascot-thinking.svg" alt=""><b>Writing the summary on this Mac…</b></div>
+              <div class="sum-out">
+                <div class="h"><b>Decisions</b></div>
+                <div class="li" style="--d:0s"><i></i><b>The launch moves to Friday afternoon.</b></div>
+                <div class="li" style="--d:.12s"><i></i><b>The budget gets a second look before anyone decides.</b></div>
+                <div class="h"><b>Next steps</b></div>
+                <div class="li" style="--d:.24s"><i></i><b>You tell the support team today.</b></div>
+                <div class="li" style="--d:.36s"><i></i><b>Priya shares the numbers by Thursday.</b></div>
+              </div>
+            </div>
+          </div>
+          <svg class="ptr" id="ptr" viewBox="0 0 20 26"><path d="M1.5 1.5v19.2l5-4.7 3.2 7.3 3.4-1.5-3.1-7.1h6.9Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+      </div></div>
+      <p class="sr">In the demo, Bingsu records a meeting called Design review. Both sides appear as a live transcript, then Bingsu writes a summary on the computer: the launch moves to Friday afternoon, and the budget gets a second look.</p>
+    </div>
+  </section>
+
+  <section class="block wrap" id="how">
+    <h2>From your voice to your notes.</h2>
+    <p class="sub">Talk, dictate in any app, or record a meeting. It all happens on your computer.</p>
+    <div class="tour">
+      <ol class="steps">
+        <li class="on"><button type="button" aria-expanded="true"><span class="num">01</span>Talk to your notes</button><p>Record, and Bingsu writes it down. Type, and it reads it back to you.</p></li>
+        <li><button type="button" aria-expanded="false"><span class="num">02</span>Dictate in any app</button><p>Hold <span data-key>⌘B</span> in your email, Slack or anywhere else, and your words appear at the cursor.</p></li>
+        <li><button type="button" aria-expanded="false"><span class="num">03</span>Record your meetings</button><p>Both sides of the call and a live transcript, then a summary. Ask about any meeting and the answer links back to what was said. Bingsu never joins the call.</p></li>
+      </ol>
+      <div class="vis" aria-hidden="true">
+        <div class="v on"><div>
+          <div class="card-s"><small>Typed · 9:41</small>Launch ideas: start in the menu bar, and keep the first run to three screens.<br><span class="chip"><svg class="i" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M7 4h3v16H7zM14 4h3v16h-3z" fill="currentColor" stroke="none"/></svg>Reading aloud<span class="wave" data-bars="8"></span></span></div>
+          <div class="voices"><small>Voice</small><span class="vo on">Bria</span><span class="vo">Juniper</span><span class="vo">Arlo</span><span class="vo">Priyamvada · <span lang="hi">हिन्दी</span></span></div>
+        </div></div>
+        <div class="v"><div>
+          <div class="card-s win">
+            <div class="win-bar"><i></i><i></i><i></i><span>New message</span></div>
+            <div class="win-row"><b>To</b>Priya</div>
+            <div class="win-row"><b>Subject</b>Friday</div>
+            <p class="win-body">Hi Priya, the build is ready for review. Can we ship on Friday?<span class="caret"></span></p>
+          </div>
+          <div class="pill"><img src="favicon.svg" alt="">Listening<span class="wave" data-bars="12"></span></div>
+        </div></div>
+        <div class="v"><div>
+          <div class="bub"><small>You</small>When does the launch move?</div>
+          <div class="card-s"><small>Ask · from your meetings</small>It moves to Friday afternoon.<span class="cite">1</span></div>
+          <div class="card-s src"><small><span class="cite">1</span>Design review · Them · 0:04</small>Let's move the launch to Friday afternoon.</div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap">
+    <h2>Made for the way you talk.</h2>
+    <p class="sub">Private by default, tuned to your voice, and fluent in your languages.</p>
+    <div class="cards">
+      <article class="card">
+        <span class="label">Privacy</span>
+        <h3>Stays on your computer.</h3>
+        <p>Your audio, notes and AI all run on your computer. No account, no cloud, no telemetry.</p>
+        <div class="art"><span class="lock"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span class="off"><b>Wi-Fi off?</b>Bingsu keeps working.</span></div>
+      </article>
+      <article class="card">
+        <span class="label">Your voice</span>
+        <h3>Learns your voice.</h3>
+        <p>A two-minute voice check picks the speech model that hears you best.</p>
+        <div class="art" aria-hidden="true"><div class="bars">
+          <div class="best">Moonshine<span style="--w:94%"></span><em>Best for you</em></div>
+          <div>Parakeet<span style="--w:81%"></span><em></em></div>
+          <div>Whisper<span style="--w:68%"></span><em></em></div>
+        </div></div>
+      </article>
+      <article class="card">
+        <span class="label">Languages</span>
+        <h3>Speaks your languages.</h3>
+        <p>Writes down 81 languages, including Hindi, Tamil, Bengali and Telugu.</p>
+        <div class="art"><span class="tag">English</span><span class="tag" lang="hi">हिन्दी</span><span class="tag" lang="ta">தமிழ்</span><span class="tag" lang="bn">বাংলা</span><span class="tag" lang="te">తెలుగు</span><span class="tag" lang="ja">日本語</span><span class="tag" lang="es">Español</span><span class="tag more">+74 more</span></div>
+      </article>
+      <article class="card">
+        <span class="label">Your AI</span>
+        <h3>Uses the AI you already have.</h3>
+        <p>Summaries and answers from Bingsu's own local model, Ollama, LM Studio, Claude Code or Codex.</p>
+        <div class="art"><span class="tag">Bingsu's own model</span><span class="tag">Ollama</span><span class="tag">LM Studio</span><span class="tag">Claude Code</span><span class="tag">Codex</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block wrap" id="faq">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Does Bingsu need the internet?</summary><p>Only to download the speech models and voices you pick on first run, and anything else you start yourself. After that it works with Wi-Fi off.</p></details>
+      <details><summary>Which computers does it run on?</summary><p>A Mac with Apple Silicon (M1 or later) on macOS 13 Ventura or later. Recording the other side of a call needs macOS 14.6 or later.</p><p>A 64-bit PC with Windows 10 or 11.</p><p>64-bit Linux such as Ubuntu 22.04 or later. Recording calls needs PulseAudio or PipeWire.</p></details>
+      <details><summary>Does Bingsu join my calls?</summary><p>No. It records your microphone and your computer's sound on your computer, and never joins or posts into a call. It reminds you to tell everyone you're recording.</p></details>
+      <details><summary>Is it free?</summary><p>Yes. Bingsu is free and open source under the GPL-3.0 licence.</p></details>
+      <details><summary>Which languages does it understand?</summary><p>It writes down 81 languages, including Hindi, Tamil, Bengali, Telugu and Japanese. Read aloud works in English, Hindi and Malayalam for now.</p></details>
+      <details id="warn"><summary>My computer warns me when I open Bingsu.</summary>
+        <p data-os="mac"><b>Mac:</b> macOS says it can't check Bingsu for malware, because it isn't signed with an Apple Developer ID yet. Open System Settings → Privacy &amp; Security, scroll down and click Open Anyway. You only do this once.</p>
+        <p data-os="windows"><b>Windows:</b> SmartScreen says it protected your PC, because Bingsu isn't code-signed yet. Click More info, then Run anyway. You only do this once.</p>
+        <p data-os="linux"><b>Linux:</b> an AppImage needs permission to run. Right-click it, open Properties → Permissions and tick Allow executing, or run <code>chmod +x</code> on it. Prefer a package? Get the <a href="https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-amd64.deb">.deb</a> instead.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer id="footer">
+  <div class="wrap foot">
+    <span>Offline notes for every call and every thought.</span>
+    <nav aria-label="Footer">
+      <span>Download for <a href="https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-mac-arm64.dmg">Mac</a>, <a href="https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-windows-x64-setup.exe">Windows</a> or <a href="https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-x86_64.AppImage">Linux</a></span>
+      <a href="https://github.com/nrndev/bingsu">GitHub</a>
+      <a href="https://github.com/nrndev/bingsu/blob/main/docs/SECURITY.md">Privacy</a>
+      <a href="https://github.com/nrndev/bingsu/blob/main/LICENSE">GPL-3.0</a>
+    </nav>
+    <span>© 2026 Bingsu</span>
+  </div>
+  <svg class="giant" role="img" aria-label="bingsu" xmlns="http://www.w3.org/2000/svg" viewBox="0 40 658 240"><path class="wm-letters" d="M81.80000000000001 221.6Q72.0 221.6 64.6 217.4Q60.400000000000006 215.4 57.2 212.2V212.8Q56.2 217.4 53.0 219.60000000000002Q49.8 221.8 42.8 221.8Q35.6 221.8 32.400000000000006 219.60000000000002Q29.200000000000003 217.4 28.5 213.9Q27.8 210.4 27.8 206.6V91.6Q27.8 87.4 28.6 84.0Q29.4 80.6 32.5 78.5Q35.6 76.4 43.0 76.4Q50.2 76.4 53.2 78.6Q56.2 80.79999999999998 56.8 84.29999999999998Q57.4 87.79999999999998 57.2 91.6V131.2Q60.6 128.2 64.80000000000001 125.8Q72.0 122.0 81.80000000000001 122.0Q90.60000000000001 122.0 98.9 126.0Q107.2 130.0 113.6 136.9Q120.0 143.8 123.7 152.7Q127.4 161.6 127.4 171.4Q127.4 181.6 123.7 190.7Q120.0 199.8 113.6 206.8Q107.2 213.8 99.0 217.7Q90.8 221.6 81.80000000000001 221.6ZM77.6 192.0Q83.2 192.0 87.6 189.3Q92.0 186.6 94.7 182.0Q97.4 177.4 97.4 171.8Q97.4 166.0 94.80000000000001 161.5Q92.2 157.0 87.80000000000001 154.4Q83.4 151.8 77.80000000000001 151.8Q72.4 151.8 67.9 154.4Q63.400000000000006 157.0 60.900000000000006 161.5Q58.400000000000006 166.0 58.400000000000006 171.8Q58.400000000000006 177.4 61.0 182.0Q63.6 186.6 68.0 189.3Q72.4 192.0 77.6 192.0Z M162.8 221.8Q155.40000000000003 221.8 152.3 219.7Q149.20000000000002 217.6 148.5 214.1Q147.8 210.6 147.8 206.8V137.0Q147.8 133.0 148.5 129.6Q149.20000000000002 126.19999999999999 152.40000000000003 124.1Q155.60000000000002 122.0 163.00000000000003 122.0Q170.20000000000002 122.0 173.3 124.19999999999999Q176.40000000000003 126.39999999999999 177.10000000000002 129.79999999999998Q177.8 133.2 177.8 137.39999999999998V207.0Q177.8 210.8 177.10000000000002 214.3Q176.40000000000003 217.8 173.3 219.8Q170.20000000000002 221.8 162.8 221.8Z M216.20000000000005 221.6Q208.80000000000004 221.6 205.70000000000005 219.5Q202.60000000000002 217.4 201.90000000000003 213.9Q201.20000000000002 210.4 201.20000000000002 206.6V136.2Q201.20000000000002 132.39999999999998 202.00000000000003 129.1Q202.80000000000004 125.8 205.90000000000003 123.8Q209.00000000000003 121.8 216.40000000000003 121.8Q222.80000000000004 121.8 225.80000000000004 123.5Q228.80000000000004 125.19999999999999 229.70000000000005 127.6Q230.60000000000002 130.0 230.60000000000002 132.1Q230.60000000000002 134.2 231.00000000000003 135.0L230.80000000000004 135.8Q231.60000000000002 134.39999999999998 233.00000000000003 132.6Q235.60000000000002 129.6 239.70000000000005 127.1Q243.80000000000004 124.6 248.50000000000006 123.19999999999999Q253.20000000000005 121.8 257.8 121.8Q267.40000000000003 121.8 274.90000000000003 125.30000000000001Q282.40000000000003 128.8 287.6 135.4Q292.80000000000007 142.0 295.50000000000006 150.9Q298.20000000000005 159.8 298.20000000000005 170.4V206.8Q298.20000000000005 210.6 297.50000000000006 214.1Q296.80000000000007 217.6 293.70000000000005 219.6Q290.6 221.6 283.20000000000005 221.6Q275.6 221.6 272.5 219.5Q269.40000000000003 217.4 268.6 213.9Q267.8 210.4 267.8 206.6V170.4Q267.8 164.4 265.8 160.2Q263.8 156.0 259.8 153.7Q255.80000000000004 151.39999999999998 250.00000000000006 151.39999999999998Q244.20000000000005 151.39999999999998 240.00000000000006 153.79999999999998Q235.80000000000004 156.2 233.50000000000006 160.39999999999998Q231.20000000000005 164.6 231.20000000000005 170.4V206.8Q231.20000000000005 210.6 230.50000000000006 214.1Q229.80000000000004 217.6 226.70000000000005 219.6Q223.60000000000002 221.6 216.20000000000005 221.6Z M364.8 263.0Q357.8 263.0 350.8 261.2Q343.8 259.4 338.0 256.4Q332.20000000000005 253.4 328.80000000000007 250.0Q325.40000000000003 246.6 325.40000000000003 243.2Q325.40000000000003 240.0 326.6 237.3Q327.8 234.6 330.20000000000005 232.0Q333.0 229.0 335.0 227.4Q337.0 225.8 339.8 225.8Q342.6 225.8 344.8 227.3Q347.0 228.8 349.5 230.60000000000002Q352.0 232.4 355.8 233.9Q359.6 235.4 365.40000000000003 235.4Q369.6 235.4 373.0 233.9Q376.40000000000003 232.4 379.0 229.5Q381.6 226.6 383.0 222.7Q384.40000000000003 218.8 384.40000000000003 214.0V209.0Q382.6 211.4 380.20000000000005 213.2Q373.0 219.2 361.20000000000005 219.2Q352.20000000000005 219.2 344.1 215.3Q336.0 211.4 329.70000000000005 204.60000000000002Q323.40000000000003 197.8 319.80000000000007 189.0Q316.20000000000005 180.2 316.20000000000005 170.39999999999998Q316.20000000000005 160.6 319.80000000000007 151.89999999999998Q323.40000000000003 143.2 329.70000000000005 136.5Q336.0 129.8 344.1 125.9Q352.20000000000005 122.0 361.20000000000005 122.0Q370.0 122.0 376.20000000000005 125.39999999999999Q381.0 128.2 384.40000000000003 132.6V131.2Q385.0 126.0 388.5 123.69999999999999Q392.0 121.39999999999999 399.20000000000005 121.39999999999999Q406.40000000000003 121.39999999999999 409.30000000000007 123.5Q412.20000000000005 125.6 412.90000000000003 129.0Q413.6 132.39999999999998 413.6 136.2V215.2Q413.6 226.6 409.40000000000003 235.5Q405.20000000000005 244.4 398.20000000000005 250.5Q391.20000000000005 256.6 382.6 259.8Q374.0 263.0 364.8 263.0ZM364.8 190.2Q370.0 190.2 374.20000000000005 187.5Q378.40000000000003 184.8 380.90000000000003 180.4Q383.40000000000003 176.0 383.40000000000003 170.4Q383.40000000000003 164.8 380.90000000000003 160.4Q378.40000000000003 156.0 374.1 153.4Q369.8 150.8 364.4 150.8Q359.0 150.8 354.8 153.4Q350.6 156.0 348.1 160.5Q345.6 165.0 345.6 170.6Q345.6 176.0 348.20000000000005 180.4Q350.8 184.8 355.1 187.5Q359.40000000000003 190.2 364.8 190.2Z M472.2 223.4Q466.8 223.4 460.5 222.2Q454.2 221.0 448.2 218.7Q442.2 216.4 438.2 213.3Q434.2 210.2 433.6 206.2Q433.2 204.2 433.7 201.89999999999998Q434.2 199.6 435.6 197.1Q437.0 194.6 439.0 191.8Q440.6 189.6 442.6 189.0Q444.6 188.4 447.2 189.2Q450.4 189.8 453.7 191.3Q457.0 192.8 460.3 194.5Q463.6 196.2 467.20000000000005 197.5Q470.8 198.8 474.6 198.8Q480.2 198.8 483.29999999999995 197.10000000000002Q486.4 195.4 486.4 192.4Q486.4 190.2 485.1 188.8Q483.8 187.4 481.5 186.3Q479.2 185.2 476.2 184.39999999999998Q473.2 183.6 469.7 182.7Q466.2 181.8 462.6 180.8Q457.6 179.4 453.0 177.2Q448.4 175.0 444.6 171.5Q440.8 168.0 438.6 162.9Q436.4 157.8 436.4 150.39999999999998Q436.4 140.6 441.0 134.0Q445.6 127.39999999999999 454.4 123.89999999999999Q463.2 120.39999999999999 475.8 120.39999999999999Q479.4 120.39999999999999 483.0 120.79999999999998Q486.6 121.19999999999999 490.1 122.19999999999999Q493.6 123.19999999999999 497.0 124.6Q500.4 126.0 503.8 128.0Q509.8 130.8 510.0 135.6Q510.2 140.39999999999998 506.6 145.39999999999998Q504.4 148.8 502.0 150.3Q499.6 151.8 497.0 151.2Q493.8 150.39999999999998 490.1 148.6Q486.4 146.8 482.29999999999995 145.2Q478.2 143.6 474.2 143.6Q470.8 143.6 468.4 144.5Q466.0 145.39999999999998 464.8 146.89999999999998Q463.6 148.39999999999998 463.6 150.39999999999998Q463.6 153.0 465.1 154.5Q466.6 156.0 469.20000000000005 157.0Q471.8 158.0 475.20000000000005 158.8Q478.6 159.6 482.6 160.4Q488.0 161.4 493.7 163.10000000000002Q499.4 164.8 504.1 168.0Q508.8 171.2 511.70000000000005 176.6Q514.6 182.0 514.6 190.8Q514.6 206.6 503.6 215.0Q492.6 223.4 472.2 223.4Z M576.8000000000001 221.6Q567.6 221.6 559.5 218.0Q551.4 214.4 545.4 207.9Q539.4 201.4 536.1 192.5Q532.8000000000001 183.6 532.8000000000001 173.0V136.8Q532.8000000000001 132.8 533.6 129.4Q534.4 126.0 537.5 123.8Q540.6 121.6 548.0 121.6Q555.4 121.6 558.5 123.8Q561.6 126.0 562.3 129.5Q563.0 133.0 563.0 137.0V173.0Q563.0 178.8 565.1 183.10000000000002Q567.2 187.4 571.3 189.60000000000002Q575.4 191.8 581.0 191.8Q586.8000000000001 191.8 590.9000000000001 189.5Q595.0 187.2 597.3 183.0Q599.6 178.8 599.6 173.0V136.6Q599.6 132.6 600.4000000000001 129.2Q601.2 125.8 604.3000000000001 123.69999999999999Q607.4000000000001 121.6 614.8000000000001 121.6Q622.2 121.6 625.3000000000001 123.8Q628.4000000000001 126.0 629.1000000000001 129.5Q629.8000000000001 133.0 629.8000000000001 136.8V207.2Q629.8000000000001 211.0 629.1000000000001 214.3Q628.4000000000001 217.6 625.2 219.6Q622.0 221.6 614.8000000000001 221.6Q609.4000000000001 221.6 606.4000000000001 220.39999999999998Q603.4000000000001 219.2 602.0 217.39999999999998Q600.6 215.6 600.4 213.6Q600.0 212.0 600.0 210.8Q600.0 210.8 600.0 210.8Q598.0 213.0 594.7 215.5Q591.4 218.0 587.0 219.8Q582.6 221.6 576.8000000000001 221.6Z"/><g class="wm-berry"><g transform="translate(162.8 87.3) scale(0.374) translate(-128 -150)"><path fill="#E23B62" d="M56 132C56 108 88 98 128 98C168 98 200 108 200 132C200 174 164 216 128 228C92 216 56 174 56 132Z"/><path fill="#3E9E68" transform="translate(0 9)" d="M64 96C88 88 108 86 128 86C148 86 168 88 192 96C178 76 156 68 140 78C142 62 138 52 128 42C118 52 114 62 116 78C100 68 78 76 64 96Z"/></g></g></svg>
+
+</footer>
+
+<script>
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s) => document.querySelector(s);
+const mascot = $("#mascot"), look = $("#look");
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Waveform bars, each with its own phase.
+for (const w of document.querySelectorAll(".wave")) {
+  for (let i = 0; i < (+w.dataset.bars || 18); i++) {
+    const b = document.createElement("i");
+    b.style.setProperty("--d", `-${(Math.random() * .5).toFixed(2)}s`);
+    w.append(b);
+  }
+}
+
+// Downloads: offer the visitor's system first, from the browser's own report (nothing is sent anywhere).
+// The HTML already links the Mac build and the other two, so it all works without this.
+const RELEASE = "https://github.com/nrndev/bingsu/releases/latest/download/";
+const SYSTEMS = {
+  mac: { name: "Mac", file: "Bingsu-mac-arm64.dmg", req: "macOS 13 or later · Apple Silicon", key: "⌘B" },
+  windows: { name: "Windows", file: "Bingsu-windows-x64-setup.exe", req: "Windows 10 or 11 · 64-bit", key: "Ctrl+B" },
+  linux: { name: "Linux", file: "Bingsu-linux-x86_64.AppImage", req: "Ubuntu 22.04 or similar · 64-bit", key: "Ctrl+B" },
+};
+function detect() {
+  const ua = navigator.userAgent, p = navigator.userAgentData?.platform || "";
+  if (navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod|CrOS/i.test(ua) || (/Mac/i.test(ua) && navigator.maxTouchPoints > 1)) return "phone";
+  if (/Windows/i.test(p + ua)) return "windows";
+  if (/Linux/i.test(p + ua)) return "linux";
+  return "mac";
+}
+function offer(os) {
+  const phone = os === "phone", me = phone ? "mac" : os, s = SYSTEMS[me], others = Object.keys(SYSTEMS).filter((k) => k !== me);
+  for (const a of document.querySelectorAll("[data-dl]")) a.href = RELEASE + s.file;
+  $("[data-label]").textContent = phone ? "Download Bingsu" : `Download for ${s.name}`;
+  $("[data-req]").textContent = phone ? "Free and open source · for Mac, Windows and Linux computers" : `Free and open source · ${s.req}`;
+  $("[data-also]").hidden = phone;
+  document.querySelectorAll("[data-alt]").forEach((a, i) => { a.textContent = SYSTEMS[others[i]].name; a.href = RELEASE + SYSTEMS[others[i]].file; });
+  for (const k of document.querySelectorAll("[data-key]")) k.textContent = s.key;
+  const warn = $("#warn");
+  for (const k of [me, ...others]) warn.append(warn.querySelector(`[data-os="${k}"]`));
+  if (!phone) return;
+  const main = $("[data-main]"), pick = $("#pick"), open = (v) => { pick.hidden = !v; main.setAttribute("aria-expanded", v); };
+  main.setAttribute("role", "button"); main.setAttribute("aria-controls", "pick"); open(false);
+  main.addEventListener("click", (e) => { e.preventDefault(); open(pick.hidden); });
+  for (const a of document.querySelectorAll("[data-dl]")) if (a !== main) a.addEventListener("click", (e) => {
+    e.preventDefault(); e.stopPropagation(); main.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); open(true);
+  });
+  addEventListener("click", (e) => { if (!pick.hidden && !pick.contains(e.target) && !main.contains(e.target)) open(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !pick.hidden) { open(false); main.focus(); } });
+}
+offer(detect());
+
+// Strawberry-milk lava: soft metaballs from a tiny WebGL shader at half resolution, at most 24 frames a
+// second, stopped when scrolled away. The CSS still underneath stays for Reduce Motion and without WebGL.
+function lava(box) {
+  const canvas = box.querySelector("canvas");
+  const gl = canvas.getContext("webgl", { antialias: false, alpha: true, premultipliedAlpha: true });
+  if (!gl) return;
+  const shader = (type, code) => { const sh = gl.createShader(type); gl.shaderSource(sh, code); gl.compileShader(sh); return sh; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, `precision mediump float;
+uniform vec2 r; uniform float t;
+void main() {
+  vec2 uv = gl_FragCoord.xy / r;
+  float aspect = r.x / r.y, v = 0.;
+  for (int i = 0; i < 6; i++) {
+    float k = float(i), side = mod(k, 2.) * 2. - 1.;
+    vec2 c = vec2(.5 + side * (.4 + .07 * sin(t * .11 + k * 1.9)), .12 + .76 * fract(.29 * k + .07 + .04 * sin(t * .06 + k)));
+    c.y += .07 * sin(t * .17 + k * 2.4);
+    float rad = .15 + .045 * sin(k * 3.7 + t * .13);
+    vec2 d = (uv - c) * vec2(aspect, 1.);
+    v += rad * rad / dot(d, d);
+  }
+  float a = smoothstep(.92, 1.12, v) * .92;
+  vec3 col = mix(vec3(.988, .859, .902), vec3(.957, .659, .761), smoothstep(.9, 6., v));
+  col = mix(col, vec3(1.), smoothstep(.6, 1., uv.y) * .18);
+  gl_FragColor = vec4(col * a, a);
+}`));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const at = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+  const uR = gl.getUniformLocation(prog, "r"), uT = gl.getUniformLocation(prog, "t");
+  let t = 8;
+  const draw = () => { gl.uniform1f(uT, t); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  const size = () => { const b = box.getBoundingClientRect(), k = .5 * Math.min(devicePixelRatio, 2); canvas.width = Math.round(b.width * k); canvas.height = Math.round(b.height * k);
+    gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(uR, canvas.width, canvas.height); draw(); };
+  size(); addEventListener("resize", size); box.classList.add("on");
+  if (reduce) return; // the still frame stays
+  let seen = true, last = 0, late = 0, frames = 0;
+  new IntersectionObserver((e) => { seen = e[0].isIntersecting; }).observe(box);
+  const frame = (now) => {
+    requestAnimationFrame(frame);
+    if (!seen || document.hidden || now - last < 1000 / 24) return;
+    const dt = last ? now - last : 0; last = now;
+    if (dt > 120 && ++late > 6 && frames < 120) return; // a slow machine keeps the frame it has
+    frames++; t += Math.min(dt, 100) / 1000; draw();
+  };
+  requestAnimationFrame(frame);
+}
+lava($("#lava"));
+
+// The hero demo, played once when the window comes into view: a meeting records itself, lines from
+// Them and You arrive at each pause, then Finish, and Bingsu writes the summary on the computer.
+const app = $("#app"), lines = $("#lines"), clock = $("#clock"), ptr = $("#ptr"), body = $("#body"), summary = $("#summary"), tTr = $("#t-tr"), tSum = $("#t-sum");
+const LINES = [["Them", "0:01", "Let's move the launch to Friday afternoon."], ["You", "0:03", "Sounds good to me. I'll tell the support team today."],
+  ["Them", "0:05", "I think the budget needs a second look before we decide."], ["You", "0:07", "Fair. Priya can share the numbers by Thursday."]];
+const mood = (m) => mascot.setAttribute("class", `mascot m-${m}`);
+const point = (x, y) => { ptr.style.transform = `translate(${x}em, ${y}em)`; }; // in the window's own pixels
+const press = async (el) => { el.classList.add("pressed"); await wait(140); el.classList.remove("pressed"); };
+const line = ([who, at, text]) => {
+  const d = document.createElement("div"); d.className = "utt";
+  d.innerHTML = '<span class="who"><b></b><time><b></b></time></span><p class="say"><b></b></p>';
+  const [w, t, s] = d.querySelectorAll("b"); w.textContent = who; t.textContent = at; s.textContent = text; return d;
+};
+const tab = (sum) => { tTr.classList.toggle("on", !sum); tSum.classList.toggle("on", sum); body.classList.toggle("on-sum", sum); };
+let run = 0;
+async function demo() {
+  const me = ++run, alive = () => me === run; // a replay cancels the one in flight
+  if (reduce) return mood("happy"); // the finished meeting and its summary are already on screen
+  app.className = "app is-rec"; tab(false); summary.classList.remove("written"); lines.replaceChildren(); clock.textContent = "00:00"; ptr.classList.remove("on");
+  mood("listening");
+  const t0 = Date.now(), tick = setInterval(() => { if (!alive()) return clearInterval(tick); clock.textContent = `00:${String(Math.floor((Date.now() - t0) / 1000)).padStart(2, "0")}`; }, 250);
+  for (const [i, l] of LINES.entries()) {
+    await wait(i ? 2000 : 1500); if (!alive()) return;
+    lines.append(line(l));
+  }
+  ptr.classList.add("on"); point(700, 420); await wait(700); if (!alive()) return;
+  point(1002, 22); await wait(1000); if (!alive()) return;
+  await press($("#fin")); clearInterval(tick);
+  app.className = "app done"; mood("idle");
+  point(528, 216); await wait(1000); if (!alive()) return;
+  await press(tSum);
+  tab(true); mood("thinking"); point(760, 470);
+  await wait(1500); if (!alive()) return;
+  summary.classList.add("written"); mood("happy"); ptr.classList.remove("on");
+  await wait(3000); if (alive()) mood("idle");
+}
+$("#replay").addEventListener("click", demo);
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); demo(); } }, { threshold: .25 }).observe($("#stage"));
+
+// Eyes follow the pointer.
+if (!reduce) addEventListener("pointermove", (e) => {
+  const r = mascot.ownerSVGElement.getBoundingClientRect();
+  const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+  const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 300) * 6;
+  look.style.transform = `translate(${(dx / d * k).toFixed(2)}px, ${(dy / d * k * .7).toFixed(2)}px)`;
+}, { passive: true });
+
+// How it works: steps advance by themselves until you pick one.
+const steps = [...document.querySelectorAll(".steps li")], views = [...document.querySelectorAll(".v")];
+let cur = 0, timer;
+const show = (i) => {
+  cur = i;
+  steps.forEach((s, j) => { s.classList.toggle("on", j === i); s.firstElementChild.setAttribute("aria-expanded", j === i); });
+  views.forEach((v, j) => v.classList.toggle("on", j === i));
+};
+steps.forEach((s, i) => s.firstElementChild.addEventListener("click", () => { clearInterval(timer); show(i); }));
+if (!reduce) timer = setInterval(() => show((cur + 1) % steps.length), 5000);
+
+// Nav gets an edge once you scroll; the footer's strawberry bobs when it comes into view.
+addEventListener("scroll", () => $("#nav").classList.toggle("stuck", scrollY > 8), { passive: true });
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); $("#footer").classList.add("seen"); } }, { threshold: .4 }).observe($(".giant"));
+</script>
+</body>
+</html>

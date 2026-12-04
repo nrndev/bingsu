@@ -1,0 +1,50 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Capability for Bingsu's windows: main and the pill",
+  "windows": [
+    "main",
+    "pill"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "core:window:allow-set-focus",
+    "core:window:allow-set-theme",
+    "core:window:allow-show",
+    "dialog:allow-save",
+    "store:allow-get-store",
+    "store:allow-get",
+    "store:allow-set",
+    "log:default",
+    "opener:allow-reveal-item-in-dir",
+    {
+      "identifier": "opener:allow-open-path",
+      "allow": [
+        {
+          "path": "$APPLOCALDATA"
+        },
+        {
+          "path": "$APPLOG"
+        }
+      ]
+    },
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "x-apple.systempreferences:*"
+        },
+        {
+          "url": "ms-settings:*"
+        },
+        {
+          "url": "https://github.com/nrndev/bingsu/issues/new*"
+        }
+      ]
+    },
+    "autostart:default",
+    "clipboard-manager:allow-write-text",
+    "notification:default"
+  ]
+}
