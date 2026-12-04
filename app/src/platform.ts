@@ -1,4 +1,4 @@
-// Which computer Bingsu is on, and the words and keys that change with it (v0.1.0 runs on Mac,
+// Which computer Bingsu is on, and the words and keys that change with it (Bingsu runs on Mac,
 // Windows and Linux). The dev preview can pretend with ?os=windows or ?os=linux.
 const ua = typeof navigator === "undefined" ? "" : navigator.userAgent;
 const forced = typeof location === "undefined" ? null : new URLSearchParams(location.search).get("os");

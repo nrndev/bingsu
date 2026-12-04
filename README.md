@@ -19,13 +19,25 @@ What you say should stay yours. Bingsu turns speech into text on your computer, 
 
 ## Download
 
-Bingsu is free for [Mac](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-mac-arm64.dmg), [Windows](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-windows-x64-setup.exe) and Linux ([AppImage](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-x86_64.AppImage) or [.deb](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-amd64.deb)).
+Bingsu is free for [Mac](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-mac-arm64.dmg), [Windows](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-windows-x64-setup.exe) and Linux. On Linux, this installs the right package for your distro and chip:
 
-<details><summary>It isn't code-signed yet, so the first launch takes one extra step</summary>
+```sh
+curl -fsSL https://github.com/nrndev/bingsu/releases/latest/download/install.sh | sh
+```
+
+<details><summary>Linux files, for x86_64 and ARM64</summary>
+
+- AppImage, for any distro: [x86_64](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-x86_64.AppImage), [ARM64](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-aarch64.AppImage)
+- Ubuntu and Debian: [x86_64](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-amd64.deb), [ARM64](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-arm64.deb)
+- Fedora and openSUSE: [x86_64](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-x86_64.rpm), [ARM64](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-aarch64.rpm)
+- Arch: [x86_64](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-x86_64.pkg.tar.zst), with `sudo pacman -U`
+
+</details>
+
+<details><summary>It isn't code-signed yet, so the first launch on Mac and Windows takes one extra step</summary>
 
 - **Mac:** System Settings → Privacy & Security → **Open Anyway**.
 - **Windows:** **More info** → **Run anyway**.
-- **Linux:** `chmod +x` the AppImage, or install the .deb.
 
 </details>
 
@@ -66,7 +78,7 @@ Bingsu is free for [Mac](https://github.com/nrndev/bingsu/releases/latest/downlo
 
 <br>
 
-> A Mac with Apple Silicon and macOS 13 or later, Windows 10 or 11 (64-bit), or 64-bit Linux like Ubuntu 22.04. Local summaries need 8 GB of memory, and 16 GB for the better model.
+> A Mac with Apple Silicon and macOS 13 or later, Windows 10 or 11 (64-bit), or Linux on x86_64 or ARM64 with glibc 2.35 or later (Ubuntu 22.04, Debian 12, Fedora 36 or newer). Local summaries need 8 GB of memory, and 16 GB for the better model.
 
 </details>
 
@@ -138,7 +150,7 @@ Bingsu is free for [Mac](https://github.com/nrndev/bingsu/releases/latest/downlo
 
 <br>
 
-> Install the new version from [Releases](https://github.com/nrndev/bingsu/releases) over the old one. Your notes stay.
+> On Linux, run the install command again. On Mac and Windows, install the new version from [Releases](https://github.com/nrndev/bingsu/releases) over the old one. Your notes stay.
 
 </details>
 

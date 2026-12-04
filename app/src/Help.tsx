@@ -54,9 +54,10 @@ const Keys = ({ keys }: { keys: string[] }) => <>{keys.map((k) => <kbd key={k}>{
 
 /** What changed in this version: on the Help page, and once after an update (WhatsNew). */
 const NEW: [string, string][] = [
-  ["Welcome to Bingsu 0.1.0", "The first public release, free and open source, on Mac, Windows and Linux."],
-  ["Windows and Linux", "Everything the Mac has: dictation, notes, meetings with both sides of a call, calls noticed as they start, and the AI of your choice. Your calendar comes from its private iCal link."],
-  ["Report a Bug", "Help → Report a Bug… opens an issue on GitHub. You see everything in the report before it leaves your computer."],
+  ["Bingsu 0.1.1", "A Linux release. On Mac and Windows, nothing changes."],
+  ["One command for Linux", "The install command in the README picks the right package for your distro and chip. Run it again to update."],
+  ["Fedora, openSUSE and Arch", "An .rpm and an Arch package join the AppImage and the .deb."],
+  ["ARM64 Linux", "Bingsu runs on ARM64 Linux computers too, with the notes engine built for them."],
   ["Updates", "Bingsu has no updater yet. New versions are announced on GitHub."],
 ];
 
