@@ -66,7 +66,7 @@ test("What's New shows once after an update, and Continue puts it away", async (
   await open(page, "/?whatsnew");
   const sheet = page.getByRole("dialog", { name: "What's new in Bingsu" });
   await expect(sheet).toBeVisible();
-  await expect(sheet).toContainText("Bingsu 0.1.1");
+  await expect(sheet).toContainText("Bingsu 0.1.2");
   await sheet.getByRole("button", { name: "Continue" }).click();
   await expect(sheet).toHaveCount(0);
   await go(page, "Notes");

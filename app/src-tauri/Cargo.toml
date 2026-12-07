@@ -1,6 +1,6 @@
 [package]
 name = "bingsu"
-version = "0.1.1"
+version = "0.1.2"
 description = "Voice typing, notes and meetings that stay on your computer"
 authors = ["Bingsu"]
 edition = "2024"
