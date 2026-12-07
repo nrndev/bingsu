@@ -105,7 +105,7 @@ pub fn respell(text: &str, words: &[String]) -> String {
 // ---------- The pill (P4.7) ----------
 
 pub fn create_pill(app: &AppHandle) -> tauri::Result<()> {
-    let pill = WebviewWindowBuilder::new(app, "pill", WebviewUrl::App("index.html#pill".into()))
+    WebviewWindowBuilder::new(app, "pill", WebviewUrl::App("index.html#pill".into()))
         .title("Bingsu pill")
         .inner_size(PILL_W, PILL_H)
         .resizable(false)
@@ -119,7 +119,6 @@ pub fn create_pill(app: &AppHandle) -> tauri::Result<()> {
         .shadow(false)
         .visible(false)
         .build()?;
-    let _ = pill.set_ignore_cursor_events(true);
     Ok(())
 }
 
@@ -156,6 +155,9 @@ pub(crate) fn pill(app: &AppHandle, state: PillState) {
             let (pw, ph) = if matches!(state.state, "faint" | "error") { (PILL_MSG_W, PILL_MSG_H) } else { (PILL_W, PILL_H) };
             place_pill(app, pw, ph);
             let _ = w.show();
+            // Clicks pass through the pill. Set only once it's shown: on Linux, a hidden window
+            // has no GDK window yet, and tao unwraps it (a crash at launch on Wayland).
+            let _ = w.set_ignore_cursor_events(true);
         } else if !visible {
             let _ = w.hide();
         }

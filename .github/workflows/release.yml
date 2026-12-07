@@ -166,8 +166,45 @@ jobs:
           docker run --rm -e BINGSU_FORMAT="$FORMAT" -v "$PWD/dist:/dist:ro" -v "$PWD/app/packaging/linux:/pkg:ro" \
             "$IMAGE" sh /pkg/check.sh
 
+  # Opens the installed .deb under Wayland (headless Weston) and under X11 (Xvfb), and fails if Bingsu
+  # quits within 20 seconds. 0.1.1 crashed at launch on Wayland, which the install check can't see.
+  launch-check:
+    name: launch (${{ matrix.display }})
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        display: [wayland, x11]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bingsu-linux
+          path: dist
+      - name: Open Bingsu, and check it's still running 20 seconds later
+        env:
+          DISPLAY_KIND: ${{ matrix.display }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ./dist/Bingsu-linux-amd64.deb weston xvfb dbus
+          XDG_RUNTIME_DIR="$(mktemp -d)"
+          export XDG_RUNTIME_DIR
+          if [ "$DISPLAY_KIND" = wayland ]; then
+            weston --backend=headless --socket=wayland-1 --idle-time=0 &
+            export WAYLAND_DISPLAY=wayland-1 GDK_BACKEND=wayland
+            unset DISPLAY
+          else
+            Xvfb :99 &
+            export DISPLAY=:99 GDK_BACKEND=x11
+          fi
+          sleep 3
+          # shellcheck disable=SC2016 # the inner sh expands these
+          dbus-run-session -- sh -c 'bingsu > bingsu.log 2>&1 & pid=$!; sleep 20; cat bingsu.log; kill -0 "$pid"'
+
   draft:
-    needs: [ci, security, build, arch, install-check]
+    needs: [ci, security, build, arch, install-check, launch-check]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
