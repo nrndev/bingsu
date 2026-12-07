@@ -1,0 +1,33 @@
+# Puts site/ on Cloudflare at https://bingsu.nrnx.dev (see wrangler.jsonc) whenever main changes it.
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+name: website
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "wrangler.jsonc", ".github/workflows/website.yml"]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: website
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: deploy
+    if: github.repository == 'nrndev/bingsu'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.171.0"
+          command: deploy

@@ -1,0 +1,10 @@
+// The website: site/ served by Cloudflare at https://bingsu.nrnx.dev.
+// .github/workflows/website.yml deploys it whenever main changes site/.
+{
+  "name": "bingsu-site",
+  "compatibility_date": "2026-12-05",
+  "assets": { "directory": "./site" },
+  "routes": [{ "pattern": "bingsu.nrnx.dev", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

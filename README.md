@@ -19,22 +19,78 @@ What you say should stay yours. Bingsu turns speech into text on your computer, 
 
 ## Download
 
-Bingsu is free for [Mac](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-mac-arm64.dmg), [Windows](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-windows-x64-setup.exe) and Linux. On Linux, this installs the right package for your distro and chip:
+Bingsu is free. Install it from a terminal:
+
+**Mac** (Apple Silicon, macOS 13 or later), with [Homebrew](https://brew.sh):
+
+```sh
+brew install --cask nrndev/tap/bingsu
+```
+
+**Windows**, with [Scoop](https://scoop.sh):
+
+```powershell
+scoop bucket add nrndev https://github.com/nrndev/scoop-bucket
+scoop install bingsu
+```
+
+**Linux**, which installs the right package for your distro and chip:
 
 ```sh
 curl -fsSL https://github.com/nrndev/bingsu/releases/latest/download/install.sh | sh
 ```
 
-<details><summary>Linux files, for x86_64 and ARM64</summary>
+Or download it: [Mac](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-mac-arm64.dmg) · [Windows](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-windows-x64-setup.exe) · Linux, below.
 
-- AppImage, for any distro: [x86_64](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-x86_64.AppImage), [ARM64](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-aarch64.AppImage)
-- Ubuntu and Debian: [x86_64](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-amd64.deb), [ARM64](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-arm64.deb)
-- Fedora and openSUSE: [x86_64](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-x86_64.rpm), [ARM64](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-aarch64.rpm)
-- Arch: [x86_64](https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-x86_64.pkg.tar.zst), with `sudo pacman -U`
+<details><summary>Install on Linux step by step</summary>
+
+<br>
+
+Bingsu needs glibc 2.35 or later: Ubuntu 22.04, Debian 12, Fedora 36 or newer. These commands are for x86_64. On ARM64, use `Bingsu-linux-arm64.deb`, `Bingsu-linux-aarch64.rpm` or `Bingsu-linux-aarch64.AppImage`.
+
+**Ubuntu, Debian, Mint, Pop!_OS**
+
+```sh
+curl -LO https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-amd64.deb
+sudo apt install ./Bingsu-linux-amd64.deb
+```
+
+**Fedora**
+
+```sh
+curl -LO https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-x86_64.rpm
+sudo dnf install ./Bingsu-linux-x86_64.rpm
+```
+
+**openSUSE**
+
+```sh
+curl -LO https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-x86_64.rpm
+sudo zypper install --allow-unsigned-rpm ./Bingsu-linux-x86_64.rpm
+```
+
+**Arch, Manjaro, EndeavourOS** (x86_64 only; Arch on ARM uses the AppImage)
+
+```sh
+curl -LO https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-x86_64.pkg.tar.zst
+sudo pacman -U ./Bingsu-linux-x86_64.pkg.tar.zst
+```
+
+**Any other distro: the AppImage**
+
+```sh
+curl -LO https://github.com/nrndev/bingsu/releases/latest/download/Bingsu-linux-x86_64.AppImage
+chmod +x Bingsu-linux-x86_64.AppImage
+./Bingsu-linux-x86_64.AppImage
+```
+
+If the AppImage says FUSE is missing, install your distro's `fuse3` package.
+
+**To remove Bingsu:** `sudo apt remove bingsu`, `sudo dnf remove bingsu`, `sudo zypper remove bingsu` or `sudo pacman -R bingsu`. For the AppImage, delete the file. Your notes stay in `~/.local/share/app.bingsu` until you delete that too.
 
 </details>
 
-<details><summary>It isn't code-signed yet, so the first launch on Mac and Windows takes one extra step</summary>
+<details><summary>Bingsu isn't code-signed yet, so the first launch of a downloaded file takes one extra step</summary>
 
 - **Mac:** System Settings → Privacy & Security → **Open Anyway**.
 - **Windows:** **More info** → **Run anyway**.
@@ -150,7 +206,7 @@ curl -fsSL https://github.com/nrndev/bingsu/releases/latest/download/install.sh 
 
 <br>
 
-> On Linux, run the install command again. On Mac and Windows, install the new version from [Releases](https://github.com/nrndev/bingsu/releases) over the old one. Your notes stay.
+> With Homebrew, `brew upgrade bingsu`. With Scoop, `scoop update bingsu`. On Linux, run the install command again. If you downloaded a file, install the new version from [Releases](https://github.com/nrndev/bingsu/releases) over the old one. Your notes stay.
 
 </details>
 
