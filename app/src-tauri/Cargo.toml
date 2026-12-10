@@ -32,7 +32,7 @@ tar = "0.4"
 bzip2 = "0.5"
 fs4 = "0.13"
 tauri-plugin-opener = "2"
-sysinfo = { version = "0.37", default-features = false, features = ["system"] }
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
 tauri-plugin-global-shortcut = "2"
 tauri-plugin-clipboard-manager = "2"
 tauri-plugin-autostart = "2"
