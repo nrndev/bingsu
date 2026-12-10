@@ -38,7 +38,7 @@ tauri-plugin-clipboard-manager = "2"
 tauri-plugin-autostart = "2"
 tauri-plugin-single-instance = "2"
 enigo = "0.6.1"
-rusqlite = { version = "0.41", features = ["bundled"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
 hound = "3"
 flate2 = "1"
 tauri-plugin-notification = "2"
