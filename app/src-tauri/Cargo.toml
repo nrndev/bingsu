@@ -45,7 +45,7 @@ tauri-plugin-notification = "2"
 # Cross-platform helpers (v0.1.0 runs on Mac, Windows and Linux).
 dirs = "6"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
-whoami = { version = "1", default-features = false }
+whoami = { version = "2", default-features = false }
 zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
 # The private calendar link (P8.2, P8.3): parsed and expanded here; the link itself lives in the keychain.
 icalendar = { version = "0.17", default-features = false, features = ["parser", "recurrence"] }
